@@ -100,8 +100,8 @@
 
   <div class="intro">
     <h1>Hi, I'm Archit<span>.</span></h1>
-    <p>I'm a third-year AI student at SRM in Chennai. I like building software that real people end up depending on, and most of what I've worked on lately has been exactly that: internal tools at a company, web apps with a few thousand users, and an iOS game for school kids.</p>
-    <p>I mostly work on the backend, and I bring in ML where it actually helps. I care a lot about the unglamorous parts too, like tests, backups and permissions, because that's usually what breaks first.</p>
+    <p>I study AI at SRM in Chennai and I'm in my third year. Most of my time outside class goes into building things, usually on the backend.</p>
+    <p>This winter I interned at Gewinn Infra and built the internal tools their team now uses every day. I'm also in SRM's iOS program, where my team is making a chemistry game for middle schoolers.</p>
     <div class="links">
       <a href="https://github.com/4rch1t" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/architkumarsahoo/" target="_blank" rel="noopener">LinkedIn</a>
@@ -110,87 +110,87 @@
   </div>
 
   <section id="experience">
-    <h2>Where I've worked</h2>
+    <h2>Work</h2>
 
     <div class="item">
       <div class="row"><h3>Gewinn Infra LLP</h3><span class="meta">Nov – Dec 2026</span></div>
       <div class="role">Software Development Intern · Thane</div>
-      <p>Two months, four internal tools, all used daily by the company's 61 employees: an HR system, a BOQ generator, an expense processor and a cash-flow forecaster. I built each one end to end, from the database design to the deploy.</p>
-      <p>There was no cloud setup, so everything runs in Docker on the office Synology NAS, over HTTPS, with nightly backups plus one before every release. I wrote 150+ tests for the HR system alone, mostly trying to get around its own permission checks, and hooked up Zoho Books, Payroll and Inventory so the dashboards always have live numbers.</p>
+      <p>I was here for two months and built four tools for them: an HR system, a BOQ generator, an expense processor and a cash-flow forecaster. 61 people use them now.</p>
+      <p>Everything runs in Docker on a Synology NAS over HTTPS. It backs up every night, and again before each release. The HR system has over 150 tests, and a lot of them are me trying to get past its own permission checks. The finance side pulls about 550 live records from Zoho Books, Payroll and Inventory every five minutes.</p>
     </div>
 
     <div class="item">
       <div class="row"><h3>iOS Student Developer</h3><span class="meta">Aug 2026 – Present</span></div>
       <div class="role">Apple/Infosys-backed program · SRM IST</div>
-      <p>I got into SRM's Apple-backed iOS program out of 3000+ applicants, and it replaced my regular coursework with Swift, SwiftUI, SpriteKit and CoreML. My team of four is building <i>The Witch's Homework</i>, a story-driven chemistry puzzle game for grades 6–8.</p>
-      <p>I built the puzzle engine so that levels are just JSON files, which means adding a level doesn't touch the game code. The game was originally meant to cover organic chemistry, and I pushed for the pivot to younger kids after our market research and mentor reviews pointed that way.</p>
+      <p>More than 3000 students applied to this program and I got in. We learn Swift, SwiftUI, SpriteKit and CoreML, and work on an app in teams.</p>
+      <p>Ours is <i>The Witch's Homework</i>, a story-driven chemistry puzzle game for grades 6 to 8. It started as an organic chemistry game. After mentor reviews and some research into what already exists, I pushed for aiming at younger kids instead, and the team went with it. I wrote the puzzle engine. Each level is a JSON file, so we can add new ones without changing any code.</p>
     </div>
 
     <div class="item">
       <div class="row"><h3>Cherry+ Network</h3><span class="meta">Aug 2025 – Present</span></div>
       <div class="role">Technical Manager · Chennai</div>
-      <p>I look after three live React, TypeScript and Supabase apps with around 3,000 users between them: new features, bug fixes, performance work, all shipped through CI/CD. I also teach students the basics of full-stack development.</p>
+      <p>I maintain three of their web apps, built with React, TypeScript and Supabase. Together they have around 3,000 users. Day to day it's mostly new features and bug fixes. I also teach a few students the basics of full-stack development.</p>
     </div>
 
     <div class="item">
       <div class="row"><h3>Liftoff</h3><span class="meta">Jan 2025 – Feb 2026</span></div>
       <div class="role">Technical Lead</div>
-      <p>I mentored 100+ junior developers through their first MERN projects, which mostly meant a lot of code reviews and walking people through Git.</p>
+      <p>Mentored over 100 junior developers on their MERN projects, mainly by reviewing their code.</p>
     </div>
   </section>
 
   <section id="projects">
-    <h2>Things I've built</h2>
+    <h2>Projects</h2>
 
     <div class="item project">
       <h3>Gewinn HRMS</h3>
-      <p>The biggest of the Gewinn tools: attendance, leave approvals and the org chart, with three roles and a permission check on every route. Because it holds everyone's personal data, I spent real time on security (Argon2id, rotating refresh tokens, an append-only audit log). The security audit came back with zero critical or high issues.</p>
+      <p>The HR system from my internship. It handles attendance, leave requests and the org chart, and has three user roles. Every route checks permissions before doing anything. Passwords use Argon2id, refresh tokens rotate, and the audit log can only be appended to. It went through a security audit with no critical or high issues.</p>
       <div class="stack">NestJS · TypeScript · PostgreSQL · React · Docker</div>
     </div>
 
     <div class="item project">
       <h3>BOQ Generator</h3>
-      <p>Engineers there used to count components off CAD floor plans by hand to make a bill of quantities. This reads the PDF, counts everything and writes the Excel sheet. I tuned it on 7 real BOQs from their past projects. On one it matched 97 of 99 items, and it came close to reproducing a hand-made BOQ for a 53 MW data centre.</p>
+      <p>Engineers at Gewinn used to count components on CAD floor plans by hand to put together a bill of quantities. Now this reads the PDF and fills in the Excel sheet. I tested it on 7 of their old BOQs. On one project it got 97 of 99 items right, and it came close to a hand-made BOQ for a 53 MW data centre.</p>
       <div class="stack">Python · PyMuPDF · Excel automation</div>
     </div>
 
     <div class="item project">
       <h3><a href="https://github.com/4rch1t/Verif-AI" target="_blank" rel="noopener">VerifAI<span class="arrow">↗</span></a></h3>
-      <p>KYC checks for Aadhaar, PAN and utility bills. It looks for signs of image tampering, pulls the fields out with OpenAI Vision, then cross-checks names, dates of birth and addresses across documents. I tested it on 50 documents with 25 mismatches I planted myself, and it caught all of them, including ones exact matching would miss.</p>
+      <p>Checks KYC documents like Aadhaar, PAN and utility bills. It looks for signs that an image was edited, reads the fields with OpenAI Vision, and fuzzy-matches names, birth dates and addresses across documents. I tested it on 50 documents after planting 25 mismatches in them. It found every one.</p>
       <div class="stack">Python · FastAPI · OpenAI Vision · RapidFuzz · SQLite</div>
     </div>
 
     <div class="item project">
       <h3><a href="https://github.com/4rch1t/PixelGuard_AI" target="_blank" rel="noopener">PixelGuardAI<span class="arrow">↗</span></a></h3>
-      <p>An image forgery detector that also shows <i>where</i> it thinks an image was edited, using Grad-CAM heatmaps. It reached 93.7% validation accuracy on CASIA2.</p>
+      <p>Detects edited images and highlights the region it thinks was changed. 93.7% validation accuracy on CASIA2.</p>
       <div class="stack">PyTorch · EfficientNet · Grad-CAM</div>
     </div>
 
     <div class="item project">
       <h3><a href="https://github.com/4rch1t/CollabXATMP3" target="_blank" rel="noopener">CollabX<span class="arrow">↗</span></a></h3>
-      <p>I built this solo in under two weeks for HackNova 3.0. It helps people find teammates by skill, with real-time chat, invite codes and an application flow for joining projects.</p>
+      <p>Made this on my own in under two weeks for HackNova 3.0. It's for finding teammates based on skills. There's real-time chat too, and you can join a project with an invite code or by applying.</p>
       <div class="stack">Node.js · Express · MongoDB · Socket.io</div>
     </div>
 
     <div class="item project">
       <h3><a href="https://github.com/4rch1t/SkyOptima" target="_blank" rel="noopener">SkyOptima<span class="arrow">↗</span></a></h3>
-      <p>A small air traffic simulator in Java that tracks 10–15 aircraft at once, predicts their paths five seconds ahead and steers them apart before they get too close.</p>
+      <p>An air traffic simulator in Java. It runs 10 to 15 planes at a time, predicts where each one will be five seconds ahead, and moves them apart if two are about to collide.</p>
       <div class="stack">Java 17</div>
     </div>
   </section>
 
   <section>
-    <h2>What I work with</h2>
+    <h2>Stack</h2>
     <dl class="skills">
       <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C++, Swift, SQL</dd>
       <dt>Backend &amp; web</dt><dd>NestJS, Node.js, FastAPI, React, PostgreSQL, MongoDB, Redis</dd>
       <dt>ML</dt><dd>PyTorch, TensorFlow, CoreML, OpenAI API</dd>
-      <dt>Everything else</dt><dd>Docker, Git, CI/CD, Linux, Figma</dd>
+      <dt>Other</dt><dd>Docker, Git, CI/CD, Linux, Figma</dd>
     </dl>
   </section>
 
   <section>
-    <h2>Odds and ends</h2>
+    <h2>Other</h2>
     <ul class="plain">
       <li><span>Smart India Hackathon (internal round)</span><span>Top 50, 19th</span></li>
       <li><span>Tech Mesh Grand Prix 2025</span><span>Top 8 finalist</span></li>
@@ -198,11 +198,11 @@
       <li><span>NPTEL Java, IIT Kharagpur</span><span>Certified</span></li>
       <li><span>B.Tech in AI, SRM IST</span><span>8.85 CGPA · 2024–2028</span></li>
     </ul>
-    <p style="color:var(--muted);font-size:15px;margin-top:20px">I also do competitive programming in C++ when I want a break from the kind of bugs that only show up in production.</p>
+    <p style="color:var(--muted);font-size:15px;margin-top:20px">I do competitive programming in C++ on the side, mostly DP and graph problems.</p>
   </section>
 
   <footer id="contact">
-    <p>I'm looking for SWE and ML roles. If you're hiring, working on something interesting, or just want to talk about any of this, email me.</p>
+    <p>I'm looking for SWE and ML roles. Email is the best way to reach me.</p>
     <a class="email" href="mailto:kumararchit410@gmail.com">kumararchit410@gmail.com</a>
     <small>© 2026 Archit Kumar Sahoo</small>
   </footer>
