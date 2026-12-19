@@ -1,394 +1,236 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ARCHIT | SWE &amp; AIML</title>
+<meta name="description" content="Archit Kumar Sahoo — software engineer and AI student at SRM IST. Builds production tools, ML pipelines and iOS apps."/>
+<meta property="og:title" content="Archit Kumar Sahoo — SWE &amp; AIML"/>
+<meta property="og:description" content="Production tools, ML pipelines and iOS apps. B.Tech AI @ SRM IST."/>
+<meta property="og:image" content="assets/images/profile.png"/>
+<meta name="theme-color" content="#000000"/>
 <link rel="icon" type="image/png" href="assets/images/favicon.png"/>
 <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#FF3D00",
-                        "on-primary": "#000000",
-                        "surface": "#000000",
-                        "surface-container": "#1A1A1A",
-                        "on-surface": "#FFFFFF",
-                        "outline": "#FFFFFF",
-                    },
-                    fontFamily: {
-                        "headline": ["Space Grotesk", "sans-serif"],
-                        "body": ["Inter", "sans-serif"],
-                        "label": ["Inter", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "9999px"
-                    },
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#FF3D00",
+                    "on-primary": "#000000",
+                    "surface": "#000000",
+                    "surface-container": "#0d0d0d",
                 },
+                fontFamily: {
+                    "headline": ["Space Grotesk", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"],
+                    "mono": ["JetBrains Mono", "monospace"]
+                },
+                borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
             },
-        }
-    </script>
+        },
+    }
+</script>
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-        .text-huge {
-            font-size: clamp(5rem, 20vw, 25rem);
-            line-height: 0.8;
-        }
-        .vertical-text {
-            writing-mode: vertical-rl;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
+    :root { --primary: #FF3D00; }
+    html { scroll-behavior: smooth; }
+    body { cursor: none; }
+    @media (hover: none) { body { cursor: auto; } }
 
-        /* Animation Classes */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-up.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .text-huge { font-size: clamp(5rem, 21vw, 26rem); line-height: 0.8; }
 
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.95);
-            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-scale.active {
-            opacity: 1;
-            transform: scale(1);
-        }
+    /* ===== Grain + grid backdrop ===== */
+    .grain {
+        position: fixed; inset: -50%; z-index: 9000; pointer-events: none; opacity: .07;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        animation: grain 1.2s steps(6) infinite;
+    }
+    @keyframes grain {
+        0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); }
+        40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); }
+    }
+    .grid-bg {
+        background-image:
+            linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+        background-size: 64px 64px;
+    }
 
-        .parallax-hero {
-            will-change: transform;
-        }
+    /* ===== Boot loader ===== */
+    #boot {
+        position: fixed; inset: 0; z-index: 99990; background: #000;
+        display: flex; align-items: flex-end; padding: 2rem;
+        transition: transform .9s cubic-bezier(.77,0,.18,1);
+    }
+    #boot.done { transform: translateY(-100%); }
+    #boot pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.7); white-space: pre-wrap; }
+    #boot .ok { color: var(--primary); }
+    #boot-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--primary); width: 0; transition: width .2s linear; }
 
-        /* Hero Reveal */
-        @keyframes heroReveal {
-            0% { clip-path: inset(100% 0 0 0); transform: translateY(10%); }
-            100% { clip-path: inset(0 0 0 0); transform: translateY(0); }
-        }
-        .animate-hero {
-            animation: heroReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+    /* ===== Reveal animations ===== */
+    .reveal-up { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal-up.active { opacity: 1; transform: none; }
+    .reveal-scale { opacity: 0; transform: scale(.95); transition: opacity 1.2s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1); }
+    .reveal-scale.active { opacity: 1; transform: none; }
+    .stagger-item:nth-child(1) { transition-delay: .05s; } .stagger-item:nth-child(2) { transition-delay: .12s; }
+    .stagger-item:nth-child(3) { transition-delay: .19s; } .stagger-item:nth-child(4) { transition-delay: .26s; }
+    .stagger-item:nth-child(5) { transition-delay: .33s; } .stagger-item:nth-child(6) { transition-delay: .40s; }
 
-        /* Staggered Reveal Delays */
-        .stagger-item:nth-child(1) { transition-delay: 0.1s; }
-        .stagger-item:nth-child(2) { transition-delay: 0.2s; }
-        .stagger-item:nth-child(3) { transition-delay: 0.3s; }
-        .stagger-item:nth-child(4) { transition-delay: 0.4s; }
-        .stagger-item:nth-child(5) { transition-delay: 0.5s; }
-        .stagger-item:nth-child(6) { transition-delay: 0.6s; }
+    @keyframes heroReveal { 0% { clip-path: inset(100% 0 0 0); transform: translateY(10%); } 100% { clip-path: inset(0); transform: none; } }
+    .animate-hero { animation: heroReveal 1.5s cubic-bezier(.16,1,.3,1) both; }
+    body.booting .animate-hero { animation-play-state: paused; }
 
-        /* Reveal from Left */
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-left.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
+    .word-box { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    .word-inner { display: inline-block; transform: translateY(110%); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .split-ready.active .word-inner { transform: none; }
 
-        /* Reveal from Right */
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-right.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
+    .label-line { display: inline-flex !important; align-items: center; gap: .6rem; }
+    .label-line::before { content: ''; display: block; height: 1px; width: 0; background: var(--primary); flex-shrink: 0; transition: width .9s cubic-bezier(.16,1,.3,1) .25s; }
+    .label-line.active::before { width: 22px; }
 
-        /* Text shimmer on hero */
-        @keyframes textShimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
-        .text-shimmer {
-            background: linear-gradient(90deg, #fff 0%, #FF3D00 50%, #fff 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textShimmer 4s linear infinite;
-        }
+    /* ===== Header ===== */
+    header { transition: padding .3s ease, background .3s ease; }
+    header.scrolled { padding-top: .5rem; padding-bottom: .5rem; background: rgba(0,0,0,.85); }
+    .nav-link { position: relative; transition: color .2s; }
+    .nav-link.active-link { color: var(--primary) !important; }
+    .nav-link.active-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--primary); }
+    kbd { font-family: 'JetBrains Mono', monospace; }
 
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
+    /* Status pulse */
+    .pulse-dot { position: relative; width: 8px; height: 8px; background: #22c55e; border-radius: 9999px; }
+    .pulse-dot::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #22c55e; animation: pulse 1.8s ease-out infinite; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3); opacity: 0; } }
 
-        /* Header shrink on scroll */
-        header.scrolled {
-            padding-top: 0.5rem;
-            padding-bottom: 0.5rem;
-            backdrop-filter: blur(12px);
-            background: rgba(0, 0, 0, 0.85);
-        }
-        header {
-            transition: padding 0.3s ease, background 0.3s ease, backdrop-filter 0.3s ease;
-        }
+    /* Typewriter caret */
+    .caret { display: inline-block; width: .55em; height: 1em; background: var(--primary); vertical-align: -0.12em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-        /* Mobile menu overlay */
-        .mobile-menu {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: rgba(0, 0, 0, 0.97);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .mobile-menu.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .mobile-menu a {
-            font-size: 2.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.05em;
-            color: white;
-            transition: color 0.2s, transform 0.2s;
-        }
-        .mobile-menu a:hover {
-            color: #FF3D00;
-            transform: translateX(10px);
-        }
+    /* Hero glitch on name */
+    .glitch { position: relative; }
+    .glitch::before, .glitch::after {
+        content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    }
+    .glitch:hover::before { opacity: .8; color: var(--primary); animation: glitchA .35s steps(2) infinite; }
+    .glitch:hover::after  { opacity: .6; color: #00e5ff; animation: glitchB .35s steps(2) infinite; mix-blend-mode: screen; }
+    @keyframes glitchA { 0% { clip-path: inset(10% 0 70% 0); transform: translate(-6px,0); } 50% { clip-path: inset(60% 0 10% 0); transform: translate(6px,0); } 100% { clip-path: inset(30% 0 40% 0); transform: translate(-3px,0); } }
+    @keyframes glitchB { 0% { clip-path: inset(70% 0 5% 0); transform: translate(5px,0); } 50% { clip-path: inset(5% 0 75% 0); transform: translate(-5px,0); } 100% { clip-path: inset(40% 0 30% 0); transform: translate(3px,0); } }
 
-        /* Active nav link */
-        .nav-link {
-            position: relative;
-            transition: color 0.2s, background-color 0.2s;
-        }
-        .nav-link.active-link {
-            color: #FF3D00 !important;
-        }
-        .nav-link.active-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: #FF3D00;
-        }
+    /* ===== Timeline ===== */
+    .timeline { position: relative; }
+    .timeline-track { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.15); }
+    .timeline-fill { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+    .t-node { position: absolute; left: -6px; top: 2.85rem; width: 13px; height: 13px; background: #000; border: 1px solid rgba(255,255,255,.4); transform: rotate(45deg); transition: background .4s, border-color .4s; }
+    .t-item.lit .t-node { background: var(--primary); border-color: var(--primary); }
 
-        /* Back to top button */
-        .back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 50;
-            width: 48px;
-            height: 48px;
-            background: #FF3D00;
-            color: black;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.3s, transform 0.3s, background 0.2s;
-            pointer-events: none;
-        }
-        .back-to-top.visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        .back-to-top:hover {
-            background: white;
-        }
+    /* ===== Bento project cards ===== */
+    .card {
+        position: relative; overflow: hidden; background: #070707;
+        border: 1px solid rgba(255,255,255,.12);
+        transition: border-color .3s, transform .4s cubic-bezier(.16,1,.3,1);
+        --mx: 50%; --my: 50%;
+    }
+    .card::before {
+        content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+        background: radial-gradient(500px circle at var(--mx) var(--my), rgba(255,61,0,.18), transparent 45%);
+    }
+    .card::after {
+        content: ''; position: absolute; inset: -1px; pointer-events: none; opacity: 0; transition: opacity .3s;
+        background: radial-gradient(300px circle at var(--mx) var(--my), rgba(255,61,0,.9), transparent 45%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+    }
+    .card:hover { border-color: rgba(255,61,0,.35); }
+    .card:hover::before, .card:hover::after { opacity: 1; }
+    .card .metric { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.04em; line-height: .9; }
+    .card .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .12; filter: grayscale(1) contrast(1.2); transition: opacity .5s, transform .8s cubic-bezier(.16,1,.3,1); }
+    .card:hover .card-img { opacity: .18; transform: scale(1.04); }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.15); padding: 3px 8px; }
 
-        /* Magnetic button effect */
-        .magnetic-btn {
-            transition: transform 0.2s ease-out;
-        }
+    /* Archive rows */
+    .project-row::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary); transition: width .4s cubic-bezier(.16,1,.3,1); }
+    .project-row:hover::before { width: 100%; }
 
-        /* Floating project preview card */
-        #project-preview {
-            position: fixed;
-            top: 0; left: 0;
-            width: 300px;
-            pointer-events: none;
-            z-index: 9990;
-            opacity: 0;
-            transform: translateY(10px) scale(0.97);
-            transition: opacity 0.22s cubic-bezier(0.16,1,0.3,1),
-                        transform 0.22s cubic-bezier(0.16,1,0.3,1);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-top: 2px solid #FF3D00;
-            background: #0a0a0a;
-        }
-        #project-preview.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        #project-preview .preview-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            display: block;
-        }
-        #project-preview .preview-body {
-            padding: 16px 18px 18px;
-        }
-        #project-preview .preview-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.03em;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        #project-preview .preview-desc {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.6);
-            margin-bottom: 14px;
-        }
-        #project-preview .preview-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        #project-preview .preview-tag {
-            font-family: 'Inter', sans-serif;
-            font-size: 9px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #FF3D00;
-            border: 1px solid rgba(255,61,0,0.3);
-            padding: 3px 8px;
-        }
-        @media (hover: none) { #project-preview { display: none; } }
+    /* Floating project preview */
+    #project-preview {
+        position: fixed; top: 0; left: 0; width: 300px; pointer-events: none; z-index: 9990; opacity: 0;
+        transition: opacity .22s cubic-bezier(.16,1,.3,1);
+        border: 1px solid rgba(255,255,255,.15); border-top: 2px solid var(--primary); background: #0a0a0a;
+    }
+    #project-preview.visible { opacity: 1; }
+    #project-preview .preview-img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    #project-preview .preview-body { padding: 14px 16px 16px; }
+    #project-preview .preview-name { font-family: 'Space Grotesk'; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+    #project-preview .preview-desc { font-size: .76rem; line-height: 1.6; color: rgba(255,255,255,.6); margin-bottom: 12px; }
+    #project-preview .preview-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    #project-preview .preview-tag { font-family: 'JetBrains Mono'; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--primary); border: 1px solid rgba(255,61,0,.3); padding: 3px 8px; }
+    @media (hover: none) { #project-preview { display: none; } }
 
-        /* Project row line sweep */
-        .project-row::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #FF3D00;
-            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .project-row:hover::before {
-            width: 100%;
-        }
+    /* Marquee */
+    @keyframes marquee-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes marquee-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+    .marquee-track { animation: marquee-left 30s linear infinite; }
+    .marquee-track-rev { animation: marquee-right 36s linear infinite; }
+    .marquee-wrap:hover .marquee-track, .marquee-wrap:hover .marquee-track-rev { animation-play-state: paused; }
 
-        /* ===== ENHANCED SCROLL ANIMATIONS ===== */
+    /* Skill chips */
+    .chip { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.8); transition: all .2s; }
+    .chip:hover { background: var(--primary); color: #000; border-color: var(--primary); transform: translateY(-2px); }
 
-        /* Scroll progress bar */
-        #scroll-progress {
-            position: fixed;
-            top: 0; left: 0;
-            height: 2px;
-            background: #FF3D00;
-            z-index: 9999;
-            width: 0%;
-            pointer-events: none;
-        }
+    /* Scroll progress, cursor, back to top */
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--primary); z-index: 9999; width: 0%; pointer-events: none; box-shadow: 0 0 10px var(--primary); }
+    #cursor-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 99999; }
+    @media (hover: none) { #cursor-canvas { display: none; } }
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; z-index: 50; width: 48px; height: 48px; background: var(--primary); color: #000; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity .3s, transform .3s, background .2s; pointer-events: none; }
+    .back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+    .back-to-top:hover { background: #fff; }
+    .magnetic-btn { transition: transform .2s ease-out; }
 
-        /* Custom cursor */
-        #cursor-canvas {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 99999;
-        }
-        @media (hover: none) { #cursor-canvas { display: none; } }
+    /* Mobile menu */
+    .mobile-menu { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.16,1,.3,1); }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu a { font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; color: #fff; transition: color .2s, transform .2s; }
+    .mobile-menu a:hover { color: var(--primary); transform: translateX(10px); }
 
-        /* Marquee */
-        @keyframes marquee-left {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @keyframes marquee-right {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
-        }
-        .marquee-track { animation: marquee-left 26s linear infinite; }
-        .marquee-track-rev { animation: marquee-right 32s linear infinite; }
-        .marquee-wrap:hover .marquee-track,
-        .marquee-wrap:hover .marquee-track-rev { animation-play-state: paused; }
+    /* Command palette */
+    #cmdk { position: fixed; inset: 0; z-index: 99980; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 18vh; }
+    #cmdk.open { display: flex; }
+    #cmdk .panel { width: min(560px, 92vw); background: #0a0a0a; border: 1px solid rgba(255,255,255,.15); border-top: 2px solid var(--primary); box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: pop .25s cubic-bezier(.16,1,.3,1); }
+    @keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+    #cmdk input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.1); padding: 18px 20px; font-family: 'JetBrains Mono'; font-size: 14px; color: #fff; outline: none; box-shadow: none; }
+    #cmdk ul { max-height: 340px; overflow-y: auto; padding: 6px; }
+    #cmdk li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 14px; color: rgba(255,255,255,.75); }
+    #cmdk li .hint { font-family: 'JetBrains Mono'; font-size: 10px; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .1em; }
+    #cmdk li.sel { background: var(--primary); color: #000; }
+    #cmdk li.sel .hint { color: rgba(0,0,0,.6); }
 
-        /* Word-by-word reveal */
-        .word-box {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom;
-        }
-        .word-inner {
-            display: inline-block;
-            transform: translateY(110%);
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .split-ready.active .word-inner { transform: translateY(0); }
+    /* Toast */
+    #toast { position: fixed; left: 50%; bottom: 2rem; transform: translate(-50%, 20px); z-index: 99985; background: #fff; color: #000; font-family: 'JetBrains Mono'; font-size: 12px; padding: 10px 16px; opacity: 0; pointer-events: none; transition: all .3s cubic-bezier(.16,1,.3,1); }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-        /* Section label line-draw */
-        .label-line {
-            display: inline-flex !important;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .label-line::before {
-            content: '';
-            display: block;
-            height: 1px;
-            width: 0;
-            background: #FF3D00;
-            flex-shrink: 0;
-            transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
-        }
-        .label-line.active::before { width: 22px; }
-
-        /* Reveal float (scale + rise) */
-        .reveal-float {
-            opacity: 0;
-            transform: translateY(60px) scale(0.97);
-            transition: opacity 1s cubic-bezier(0.16,1,0.3,1),
-                        transform 1s cubic-bezier(0.16,1,0.3,1);
-        }
-        .reveal-float.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-    </style>
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+        .grain { display: none; }
+    }
+</style>
 </head>
-<body class="bg-black text-white font-body selection:bg-primary selection:text-black overflow-x-hidden">
-<!-- Scroll Progress Bar -->
+<body class="booting bg-black text-white font-body selection:bg-primary selection:text-black overflow-x-hidden">
+
+<!-- Boot sequence -->
+<div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <div id="boot-bar"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
 <div id="scroll-progress"></div>
-<!-- Custom Cursor Canvas -->
 <canvas id="cursor-canvas"></canvas>
+<div id="toast"></div>
+
 <!-- Floating Project Preview -->
 <div id="project-preview">
     <img id="preview-img" class="preview-img" src="" alt=""/>
@@ -398,747 +240,874 @@
         <div id="preview-tags" class="preview-tags"></div>
     </div>
 </div>
-<!-- Mobile Menu Overlay -->
+
+<!-- Command palette -->
+<div id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="panel">
+        <input id="cmdk-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"/>
+        <ul id="cmdk-list"></ul>
+    </div>
+</div>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobile-menu">
-<button class="absolute top-6 right-6 text-white" id="menu-close">
-<span class="material-symbols-outlined text-4xl">close</span>
-</button>
-<a href="#work" class="mobile-nav-link">WORK</a>
-<a href="#experience" class="mobile-nav-link">EXPERIENCE</a>
-<a href="#expertise" class="mobile-nav-link">EXPERTISE</a>
-<a href="#cta" class="mobile-nav-link">ABOUT</a>
-<a href="#cta" class="mobile-nav-link text-[#FF3D00]">CONNECT</a>
+    <button class="absolute top-6 right-6 text-white" id="menu-close" aria-label="Close menu">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#work" class="mobile-nav-link">Work</a>
+    <a href="#expertise" class="mobile-nav-link">Stack</a>
+    <a href="#wins" class="mobile-nav-link">Wins</a>
+    <a href="#cta" class="mobile-nav-link !text-[#FF3D00]">Connect</a>
 </div>
 
-<!-- TopAppBar -->
-<header class="fixed top-0 w-full z-50 flex items-center justify-between px-8 py-4 bg-black/90 backdrop-blur-md border-b border-white/10" id="site-header">
-<!-- Logo -->
-<a href="#hero" class="text-[#FF3D00] font-black text-xl tracking-tighter uppercase font-['Space_Grotesk'] cursor-pointer flex-shrink-0">ARCHIT</a>
-<!-- Centered Nav -->
-<nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-10">
-<a class="nav-link text-white/70 hover:text-white transition-colors duration-200 font-['Inter'] uppercase tracking-[0.15rem] text-[11px]" href="#work">WORK</a>
-<a class="nav-link text-white/70 hover:text-white transition-colors duration-200 font-['Inter'] uppercase tracking-[0.15rem] text-[11px]" href="#experience">EXPERIENCE</a>
-<a class="nav-link text-white/70 hover:text-white transition-colors duration-200 font-['Inter'] uppercase tracking-[0.15rem] text-[11px]" href="#expertise">EXPERTISE</a>
-<a class="nav-link text-white/70 hover:text-white transition-colors duration-200 font-['Inter'] uppercase tracking-[0.15rem] text-[11px]" href="#cta">ABOUT</a>
-</nav>
-<!-- Right: CTA + Mobile menu -->
-<div class="flex items-center gap-4 flex-shrink-0">
-<a href="#cta" class="hidden md:block border border-white/30 px-5 py-2 text-white/80 font-['Inter'] uppercase tracking-[0.15rem] text-[11px] rounded-full hover:border-primary hover:text-primary transition-all duration-200 magnetic-btn">CONNECT</a>
-<button class="md:hidden" id="menu-open">
-<span class="material-symbols-outlined text-white cursor-pointer text-2xl">menu</span>
-</button>
-</div>
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 md:px-8 py-4 bg-black/70 backdrop-blur-md border-b border-white/10" id="site-header">
+    <a href="#hero" class="text-[#FF3D00] font-bold text-xl tracking-tighter uppercase font-headline flex-shrink-0 scramble" data-text="ARCHIT">ARCHIT</a>
+    <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-10">
+        <a class="nav-link scramble text-white/70 hover:text-white uppercase tracking-[0.15rem] text-[11px]" href="#experience" data-text="EXPERIENCE">EXPERIENCE</a>
+        <a class="nav-link scramble text-white/70 hover:text-white uppercase tracking-[0.15rem] text-[11px]" href="#work" data-text="WORK">WORK</a>
+        <a class="nav-link scramble text-white/70 hover:text-white uppercase tracking-[0.15rem] text-[11px]" href="#expertise" data-text="STACK">STACK</a>
+        <a class="nav-link scramble text-white/70 hover:text-white uppercase tracking-[0.15rem] text-[11px]" href="#wins" data-text="WINS">WINS</a>
+    </nav>
+    <div class="flex items-center gap-3 flex-shrink-0">
+        <button id="cmdk-btn" class="hidden md:flex items-center gap-2 border border-white/15 px-3 py-1.5 text-white/50 hover:text-white hover:border-white/40 transition text-[11px] rounded-full" aria-label="Open command palette">
+            <span class="material-symbols-outlined text-[16px]">search</span><kbd>⌘K</kbd>
+        </button>
+        <a href="#cta" class="hidden md:block border border-white/30 px-5 py-2 text-white/80 uppercase tracking-[0.15rem] text-[11px] rounded-full hover:border-primary hover:text-primary transition-all duration-200 magnetic-btn">CONNECT</a>
+        <button class="md:hidden" id="menu-open" aria-label="Open menu">
+            <span class="material-symbols-outlined text-white text-2xl">menu</span>
+        </button>
+    </div>
 </header>
-<main class="pt-20">
-<!-- Hero Section -->
-<section id="hero" class="min-h-screen flex flex-col justify-between px-6 py-12 relative overflow-hidden">
-<!-- Profile image — full background -->
-<div class="absolute inset-0 pointer-events-none select-none">
-<img src="assets/images/profile.png" alt="Archit Kumar Sahoo" class="w-full h-full object-cover object-top"/>
-<div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80"></div>
-</div>
-<div class="pt-12 flex items-start justify-between reveal-up active relative z-10">
-<span class="font-label uppercase tracking-[0.3rem] text-white text-sm font-bold">WEBDEV &amp; AIML</span>
-</div>
-<div class="w-full overflow-hidden relative z-10">
-<h1 class="text-huge font-headline font-black uppercase tracking-tighter leading-none text-center md:text-left select-none animate-hero parallax-hero text-white" id="hero-title">
-                ARCHIT
-            </h1>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 border-t border-white pt-6 mt-12 gap-6 reveal-up active relative z-10" style="transition-delay: 0.5s;">
-<div class="font-label uppercase tracking-[0.15rem] text-xs text-white/60">BASED IN CHENNAI, INDIA</div>
-<div class="font-label uppercase tracking-[0.15rem] text-xs text-white/60 text-center">SPECIALIZING IN AI, FULL-STACK &amp; ML</div>
-<div class="font-label uppercase tracking-[0.15rem] text-xs text-white/60 text-right">SRM IST — B.TECH AI</div>
-</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="hero" class="min-h-screen flex flex-col justify-between px-6 pt-28 pb-10 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none select-none">
+        <img src="assets/images/profile.png" alt="" id="hero-bg" class="w-full h-full object-cover object-top scale-105"/>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black"></div>
+        <div class="absolute inset-0 grid-bg opacity-40 mix-blend-overlay"></div>
+    </div>
+
+    <div class="relative z-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div class="reveal-up active">
+            <span class="block font-mono uppercase tracking-[0.25rem] text-white text-xs md:text-sm font-bold">SOFTWARE ENGINEER / AI &amp; ML</span>
+            <p class="font-mono text-sm md:text-lg text-white mt-4 bg-black/50 backdrop-blur-sm inline-block px-3 py-2 border-l-2 border-primary">
+                <span class="text-white/50">$</span> I build <span id="typer" class="text-primary"></span><span class="caret"></span>
+            </p>
+        </div>
+        <div class="reveal-up active bg-black/60 backdrop-blur-md border border-white/15 p-4 max-w-xs" style="transition-delay:.3s">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="pulse-dot"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2rem] text-white/60">Now</span>
+            </div>
+            <p class="text-sm text-white/90 leading-snug">iOS Student Developer at the <b>Apple/Infosys-backed</b> lab, SRM. Just shipped <b>4 internal tools</b> at Gewinn Infra.</p>
+        </div>
+    </div>
+
+    <div class="w-full overflow-hidden relative z-10">
+        <h1 class="text-huge font-headline font-bold uppercase tracking-tighter leading-none text-center md:text-left select-none animate-hero glitch text-white" id="hero-title" data-text="ARCHIT">ARCHIT</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-white pt-6 mt-10 gap-4 reveal-up active relative z-10" style="transition-delay:.5s">
+        <div class="font-mono uppercase tracking-[0.15rem] text-xs text-white/60">Chennai, India <span id="clock" class="text-white/90 ml-2"></span></div>
+        <div class="font-mono uppercase tracking-[0.15rem] text-xs text-white/60 md:text-center">Full-stack · ML pipelines · iOS</div>
+        <div class="font-mono uppercase tracking-[0.15rem] text-xs text-white/60 md:text-right">SRM IST — B.Tech AI · 8.85 CGPA</div>
+    </div>
 </section>
-<!-- Experience Section -->
+
+<!-- ================= STATS ================= -->
+<section class="border-t border-white bg-black">
+    <div class="grid grid-cols-2 md:grid-cols-5">
+        <div class="p-6 md:p-10 border-b md:border-b-0 border-r border-white/15 reveal-up stagger-item">
+            <div class="font-headline text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter"><span data-count="4">0</span></div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.15rem] text-white/50 mt-3">Tools in production</div>
+        </div>
+        <div class="p-6 md:p-10 border-b md:border-b-0 md:border-r border-white/15 reveal-up stagger-item">
+            <div class="font-headline text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter"><span data-count="61">0</span></div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.15rem] text-white/50 mt-3">Employees using them</div>
+        </div>
+        <div class="p-6 md:p-10 border-b md:border-b-0 border-r border-white/15 reveal-up stagger-item">
+            <div class="font-headline text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter"><span data-count="150">0</span><span class="text-primary">+</span></div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.15rem] text-white/50 mt-3">Automated tests</div>
+        </div>
+        <div class="p-6 md:p-10 border-b md:border-b-0 md:border-r border-white/15 reveal-up stagger-item">
+            <div class="font-headline text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter"><span data-count="93.7" data-decimals="1">0</span><span class="text-primary">%</span></div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.15rem] text-white/50 mt-3">Forgery detection acc.</div>
+        </div>
+        <div class="p-6 md:p-10 col-span-2 md:col-span-1 reveal-up stagger-item">
+            <div class="font-headline text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter"><span data-count="3">0</span><span class="text-primary">K+</span></div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.15rem] text-white/50 mt-3">Applicants, iOS lab pick</div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
 <section id="experience" class="bg-black py-24 px-6 border-t border-white">
-<div class="grid grid-cols-12 gap-6">
-<div class="col-span-12 md:col-span-3 mb-12 md:mb-0">
-<div class="sticky top-32 reveal-up">
-<span class="font-label uppercase tracking-[0.2rem] text-primary block label-line">EXPERIENCE</span>
-<span class="text-xs text-white/40 block mt-1 font-light">経験</span>
-</div>
-</div>
-<div class="col-span-12 md:col-span-9">
-<h2 class="font-headline text-4xl md:text-7xl font-black uppercase tracking-tighter mb-20 leading-tight reveal-up">
-                    Still Learning <br/> BUILDING IN PRODUCTION
-                </h2>
-<div class="border-t border-white">
-<!-- Cherry+ Network -->
-<div class="reveal-up py-10 px-4 border-b border-white">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-<div>
-<h3 class="font-headline text-2xl md:text-4xl font-black uppercase tracking-tighter">Cherry+ Network</h3>
-<p class="text-primary font-label uppercase tracking-[0.15rem] text-xs mt-2">Software Engineering Intern</p>
-</div>
-<span class="font-label text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap reveal-up">Aug 2025 — Present</span>
-</div>
-<p class="text-white/60 font-body text-sm leading-relaxed max-w-2xl mb-6">
-                            Maintaining and enhancing 3 production web apps built on React, TypeScript &amp; Supabase — serving 2,000–3,000 active users. Shipping feature updates, fixing bugs, and optimizing performance on live codebases alongside senior engineers on large-scale deployment pipelines.
-                        </p>
-<div class="flex gap-3 flex-wrap">
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">React</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">TypeScript</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">Supabase</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">Production Apps</span>
-</div>
-</div>
-<!-- Liftoff -->
-<div class="reveal-up py-10 px-4 border-b border-white">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-<div>
-<h3 class="font-headline text-2xl md:text-4xl font-black uppercase tracking-tighter">Liftoff</h3>
-<p class="text-primary font-label uppercase tracking-[0.15rem] text-xs mt-2">Technical Lead</p>
-</div>
-<span class="font-label text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap reveal-up">Jan 2025 — Feb 2026</span>
-</div>
-<p class="text-white/60 font-body text-sm leading-relaxed max-w-2xl mb-6">
-                            Mentoring 100+ junior developers in MERN stack development — overseeing Git repos, conducting code reviews, and coordinating delivery across multiple real-world projects. Established structured engineering workflows and led teams through hackathons and competitions.
-                        </p>
-<div class="flex gap-3 flex-wrap">
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">MERN Stack</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">Team Leadership</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">Code Review</span>
-<span class="border border-white/20 px-3 py-1 text-[10px] font-label uppercase tracking-widest text-white/50">Mentorship</span>
-</div>
+    <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-12 md:col-span-3 mb-12 md:mb-0">
+            <div class="sticky top-32 reveal-up">
+                <span class="font-mono uppercase tracking-[0.2rem] text-primary block label-line text-sm">EXPERIENCE</span>
+                <span class="text-xs text-white/40 block mt-1 font-light">経験</span>
+            </div>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+            <h2 class="font-headline text-4xl md:text-7xl font-bold uppercase tracking-tighter mb-16 leading-[0.95] reveal-up">
+                Shipping to real users, <br/> not just to GitHub
+            </h2>
+
+            <div class="timeline pl-8 md:pl-12" id="timeline">
+                <div class="timeline-track"></div>
+                <div class="timeline-fill" id="timeline-fill"></div>
+
+                <!-- Gewinn -->
+                <article class="t-item relative py-10 border-b border-white/15 reveal-up">
+                    <span class="t-node" style="left:calc(-2rem - 6px)"></span>
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-6">
+                        <div>
+                            <h3 class="font-headline text-3xl md:text-5xl font-bold uppercase tracking-tighter">Gewinn Infra LLP</h3>
+                            <p class="text-primary font-mono uppercase tracking-[0.15rem] text-xs mt-2">Software Development Intern · Thane</p>
+                        </div>
+                        <span class="font-mono text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap">Nov 2026 — Dec 2026</span>
+                    </div>
+                    <ul class="space-y-3 text-white/70 text-sm md:text-base leading-relaxed max-w-3xl mb-6">
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Designed, built, tested and deployed <b class="text-white">4 internal tools</b> (HR system, BOQ generator, expense processor, cash-flow forecaster) used by <b class="text-white">61 employees</b>.</span></li>
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Wrote <b class="text-white">150+ automated tests</b> for the HR system: role permissions, access-bypass attempts, approval workflows.</span></li>
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Ran everything in production with <b class="text-white">Docker on a Synology NAS</b> over HTTPS, with nightly backups and a pre-deploy backup on every release.</span></li>
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Integrated the <b class="text-white">Zoho Books, Payroll and Inventory APIs</b>, loading ~550 live records on a 5-minute refresh.</span></li>
+                    </ul>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Python</span><span class="tag">Zoho APIs</span>
+                    </div>
+                </article>
+
+                <!-- iOS -->
+                <article class="t-item relative py-10 border-b border-white/15 reveal-up">
+                    <span class="t-node" style="left:calc(-2rem - 6px)"></span>
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-6">
+                        <div>
+                            <h3 class="font-headline text-3xl md:text-5xl font-bold uppercase tracking-tighter">iOS Student Developer</h3>
+                            <p class="text-primary font-mono uppercase tracking-[0.15rem] text-xs mt-2">Apple/Infosys-backed lab · SRM IST, Chennai</p>
+                        </div>
+                        <span class="font-mono text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap">Aug 2026 — Present</span>
+                    </div>
+                    <ul class="space-y-3 text-white/70 text-sm md:text-base leading-relaxed max-w-3xl mb-6">
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Selected from <b class="text-white">3000+ applicants</b>; trained in Swift, SwiftUI, SpriteKit and CoreML.</span></li>
+                        <li class="flex gap-3"><span class="text-primary font-mono">→</span><span>Building a <b class="text-white">chemistry puzzle game</b> with a 4-person team on a data-driven JSON puzzle engine: new levels need zero code changes.</span></li>
+                    </ul>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SpriteKit</span><span class="tag">CoreML</span><span class="tag">Agile</span>
+                    </div>
+                </article>
+
+                <!-- Cherry+ -->
+                <article class="t-item relative py-10 border-b border-white/15 reveal-up">
+                    <span class="t-node" style="left:calc(-2rem - 6px)"></span>
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-headline text-2xl md:text-4xl font-bold uppercase tracking-tighter text-white/90">Cherry+ Network</h3>
+                            <p class="text-primary font-mono uppercase tracking-[0.15rem] text-xs mt-2">Software Engineering Intern</p>
+                        </div>
+                        <span class="font-mono text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap">Aug 2025 — Present</span>
+                    </div>
+                    <p class="text-white/60 text-sm leading-relaxed max-w-2xl mb-5">Maintained and extended 3 production web apps on React, TypeScript &amp; Supabase serving 2,000–3,000 active users.</p>
+                    <div class="flex gap-2 flex-wrap"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span></div>
+                </article>
+
+                <!-- Liftoff -->
+                <article class="t-item relative py-10 reveal-up">
+                    <span class="t-node" style="left:calc(-2rem - 6px)"></span>
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-headline text-2xl md:text-4xl font-bold uppercase tracking-tighter text-white/90">Liftoff</h3>
+                            <p class="text-primary font-mono uppercase tracking-[0.15rem] text-xs mt-2">Technical Lead</p>
+                        </div>
+                        <span class="font-mono text-white/40 text-xs uppercase tracking-[0.15rem] whitespace-nowrap">Jan 2025 — Feb 2026</span>
+                    </div>
+                    <p class="text-white/60 text-sm leading-relaxed max-w-2xl mb-5">Mentored 100+ junior developers in the MERN stack: repo ownership, code reviews and delivery across real projects and hackathons.</p>
+                    <div class="flex gap-2 flex-wrap"><span class="tag">MERN</span><span class="tag">Leadership</span><span class="tag">Code Review</span></div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="bg-black py-24 px-6 border-t border-white" id="work">
+    <div class="grid grid-cols-12 gap-6 mb-16">
+        <div class="col-span-12 md:col-span-3">
+            <div class="reveal-up">
+                <span class="font-mono uppercase tracking-[0.2rem] text-primary block label-line text-sm">SELECTED WORK</span>
+                <span class="text-xs text-white/40 block mt-1 font-light">注目の作品</span>
+            </div>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+            <h2 class="font-headline text-4xl md:text-7xl font-bold uppercase tracking-tighter leading-[0.95] reveal-up">
+                Things I built <br/> that people actually use
+            </h2>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+        <!-- HRMS -->
+        <article class="card md:col-span-4 p-8 md:p-10 min-h-[340px] flex flex-col justify-between reveal-up stagger-item">
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">01 / BACKEND · SECURITY</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-green-400 border border-green-400/30 px-2 py-1">● In production</span>
+            </div>
+            <div class="relative z-10 mt-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+                <div>
+                    <h3 class="font-headline text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-4">Gewinn HRMS</h3>
+                    <p class="text-white/60 text-sm leading-relaxed max-w-lg mb-5">REST API with 3 roles and a permission check on every route: attendance, leave approvals, org hierarchy. Argon2id hashing, rotating refresh tokens, append-only audit log, 27 migrations.</p>
+                    <div class="flex flex-wrap gap-2"><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span></div>
+                </div>
+                <div class="text-left md:text-right">
+                    <div class="metric text-6xl md:text-8xl text-primary">0/0</div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Critical / high in<br class="hidden md:block"/> security audit</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- PixelGuard -->
+        <a href="https://github.com/4rch1t/PixelGuard_AI" target="_blank" rel="noopener noreferrer" class="card group md:col-span-2 p-8 min-h-[340px] flex flex-col justify-between reveal-up stagger-item">
+            <img src="assets/images/pixelguard.png" alt="" class="card-img"/>
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">02 / DEEP LEARNING</span>
+                <span class="material-symbols-outlined text-3xl transition-transform duration-300 group-hover:rotate-45 group-hover:text-primary">north_east</span>
+            </div>
+            <div class="relative z-10">
+                <div class="metric text-6xl md:text-7xl text-primary mb-2">93.7%</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mb-5">Val. accuracy · CASIA2</div>
+                <h3 class="font-headline text-3xl font-bold uppercase tracking-tighter mb-2">PixelGuardAI</h3>
+                <p class="text-white/60 text-sm leading-relaxed mb-4">Dual-branch forgery detector: ELA + EfficientNet + FFT/LBP features, Grad-CAM heatmaps to explain every call.</p>
+                <div class="flex flex-wrap gap-2"><span class="tag">PyTorch</span><span class="tag">EfficientNet</span><span class="tag">Grad-CAM</span></div>
+            </div>
+        </a>
+
+        <!-- VerifAI -->
+        <a href="https://github.com/4rch1t/Verif-AI" target="_blank" rel="noopener noreferrer" class="card group md:col-span-3 p-8 min-h-[320px] flex flex-col justify-between reveal-up stagger-item">
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">03 / AI · KYC/AML</span>
+                <span class="material-symbols-outlined text-3xl transition-transform duration-300 group-hover:rotate-45 group-hover:text-primary">north_east</span>
+            </div>
+            <div class="relative z-10 mt-8">
+                <div class="flex items-end gap-6 mb-6">
+                    <div><div class="metric text-6xl md:text-7xl text-primary">~12s</div><div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Per verification run</div></div>
+                    <div><div class="metric text-4xl md:text-5xl">5</div><div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Pipeline stages</div></div>
+                </div>
+                <h3 class="font-headline text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-2">VerifAI</h3>
+                <p class="text-white/60 text-sm leading-relaxed mb-4">KYC/AML verification for Aadhaar, PAN and utility bills: ELA tamper detection, OpenAI Vision extraction, cross-document fuzzy matching, a compliance rule engine and confidence scoring.</p>
+                <div class="flex flex-wrap gap-2"><span class="tag">FastAPI</span><span class="tag">OpenAI Vision</span><span class="tag">RapidFuzz</span><span class="tag">SQLite</span></div>
+            </div>
+        </a>
+
+        <!-- BOQ -->
+        <article class="card md:col-span-3 p-8 min-h-[320px] flex flex-col justify-between reveal-up stagger-item">
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">04 / AUTOMATION</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-green-400 border border-green-400/30 px-2 py-1">● In production</span>
+            </div>
+            <div class="relative z-10 mt-8">
+                <div class="flex items-end gap-6 mb-6">
+                    <div><div class="metric text-6xl md:text-7xl text-primary">97/99</div><div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Line items matched</div></div>
+                    <div><div class="metric text-4xl md:text-5xl">53MW</div><div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Data-centre BOQ</div></div>
+                </div>
+                <h3 class="font-headline text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-2">BOQ Generator</h3>
+                <p class="text-white/60 text-sm leading-relaxed mb-4">Reads CAD floor-layout PDFs, counts labelled components and applies configurable rules to produce the Excel bill of quantities engineers used to count by hand. Tuned on 7 real BOQs.</p>
+                <div class="flex flex-wrap gap-2"><span class="tag">Python</span><span class="tag">PyMuPDF</span><span class="tag">Excel automation</span></div>
+            </div>
+        </article>
+
+        <!-- Cashflow -->
+        <article class="card md:col-span-2 p-8 min-h-[300px] flex flex-col justify-between reveal-up stagger-item">
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">05 / FINTECH</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-green-400 border border-green-400/30 px-2 py-1">● Live</span>
+            </div>
+            <!-- mini sparkline -->
+            <svg viewBox="0 0 200 60" class="relative z-10 w-full h-16 my-4" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="44" x2="200" y2="44" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/>
+                <polyline class="spark" fill="none" stroke="#FF3D00" stroke-width="2" points="0,20 20,24 40,18 60,30 80,36 100,48 120,40 140,30 160,26 180,18 200,14"/>
+            </svg>
+            <div class="relative z-10">
+                <h3 class="font-headline text-3xl font-bold uppercase tracking-tighter mb-2">Cashflow Map</h3>
+                <p class="text-white/60 text-sm leading-relaxed mb-4">Live Zoho Books data projected over 7/30/60/90 days with PF, TDS and GST due dates, plus a day-by-day shortfall planner.</p>
+                <div class="flex flex-wrap gap-2"><span class="tag">JavaScript</span><span class="tag">Zoho Books API</span></div>
+            </div>
+        </article>
+
+        <!-- CollabX -->
+        <a href="https://github.com/4rch1t/CollabXATMP3" target="_blank" rel="noopener noreferrer" class="card group md:col-span-4 p-8 min-h-[300px] flex flex-col justify-between reveal-up stagger-item">
+            <img src="assets/images/collabx.png" alt="" class="card-img"/>
+            <div class="relative z-10 flex justify-between items-start">
+                <span class="font-mono text-xs text-white/40">06 / REAL-TIME · SOLO BUILD</span>
+                <span class="material-symbols-outlined text-3xl transition-transform duration-300 group-hover:rotate-45 group-hover:text-primary">north_east</span>
+            </div>
+            <div class="relative z-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+                <div>
+                    <h3 class="font-headline text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-2">CollabX</h3>
+                    <p class="text-white/60 text-sm leading-relaxed max-w-md mb-4">Team collaboration platform with real-time chat, JWT auth and skill-based team matching. 6+ features, built solo.</p>
+                    <div class="flex flex-wrap gap-2"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Socket.io</span></div>
+                </div>
+                <div class="md:text-right">
+                    <div class="metric text-6xl md:text-7xl text-primary">&lt;2wk</div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">Idea → shipped</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Archive -->
+    <div class="mt-24">
+        <div class="flex items-baseline justify-between mb-6 reveal-up">
+            <span class="font-mono uppercase tracking-[0.2rem] text-white/50 text-xs">Archive</span>
+            <a href="https://github.com/4rch1t" target="_blank" rel="noopener noreferrer" class="font-mono uppercase tracking-[0.15rem] text-xs text-white/50 hover:text-primary">All repos →</a>
+        </div>
+        <div class="border-t border-white/30">
+            <a href="https://github.com/4rch1t/SkyOptima" target="_blank" rel="noopener noreferrer"
+               class="reveal-up stagger-item project-row group relative flex justify-between items-center py-7 px-4 border-b border-white/30 hover:bg-primary transition-colors duration-300"
+               data-preview-img="assets/images/skyoptima.png" data-preview-name="SkyOptima"
+               data-preview-desc="Real-time air-traffic simulation in Java 17 with an HTTP server, configurable aircraft counts and collision detection."
+               data-preview-tags="Java,OOP,Simulation,Algorithms">
+                <div class="flex items-baseline gap-6 md:gap-10">
+                    <span class="font-mono text-sm text-white/30 group-hover:text-black">07</span>
+                    <h3 class="font-headline text-2xl md:text-5xl font-bold uppercase tracking-tighter group-hover:text-black">SkyOptima</h3>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="hidden md:inline font-mono text-xs uppercase text-white/40 group-hover:text-black">Java · Simulation</span>
+                    <span class="material-symbols-outlined text-3xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
+                </div>
+            </a>
+            <a href="https://github.com/4rch1t/Kanby" target="_blank" rel="noopener noreferrer"
+               class="reveal-up stagger-item project-row group relative flex justify-between items-center py-7 px-4 border-b border-white/30 hover:bg-primary transition-colors duration-300"
+               data-preview-img="assets/images/kanby.png" data-preview-name="Kanby"
+               data-preview-desc="Kanban task manager with drag-and-drop boards, multi-column workflows and persistent card state."
+               data-preview-tags="React,Node.js,MongoDB,DnD">
+                <div class="flex items-baseline gap-6 md:gap-10">
+                    <span class="font-mono text-sm text-white/30 group-hover:text-black">08</span>
+                    <h3 class="font-headline text-2xl md:text-5xl font-bold uppercase tracking-tighter group-hover:text-black">Kanby</h3>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="hidden md:inline font-mono text-xs uppercase text-white/40 group-hover:text-black">React · Node</span>
+                    <span class="material-symbols-outlined text-3xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
+                </div>
+            </a>
+            <a href="https://github.com/4rch1t/KhelYuva" target="_blank" rel="noopener noreferrer"
+               class="reveal-up stagger-item project-row group relative flex justify-between items-center py-7 px-4 border-b border-white/30 hover:bg-primary transition-colors duration-300"
+               data-preview-img="assets/images/khelyuva.jpg" data-preview-name="KhelYuva"
+               data-preview-desc="Sports engagement platform for SIH that helps young players explore, register for and join sports activities."
+               data-preview-tags="React,TypeScript,Node.js,MongoDB">
+                <div class="flex items-baseline gap-6 md:gap-10">
+                    <span class="font-mono text-sm text-white/30 group-hover:text-black">09</span>
+                    <h3 class="font-headline text-2xl md:text-5xl font-bold uppercase tracking-tighter group-hover:text-black">KhelYuva</h3>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="hidden md:inline font-mono text-xs uppercase text-white/40 group-hover:text-black">SIH · Full-stack</span>
+                    <span class="material-symbols-outlined text-3xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="overflow-hidden border-t border-b border-white/10 bg-black select-none" aria-hidden="true">
+    <div class="marquee-wrap py-4"><div class="flex w-max marquee-track items-center" id="mq1"></div></div>
+    <div class="marquee-wrap py-4 border-t border-white/5"><div class="flex w-max marquee-track-rev items-center" id="mq2"></div></div>
 </div>
 
-</div>
-</div>
-</div>
-</section>
-<!-- Featured Work Section -->
-<section class="bg-black py-24 px-6 border-t border-white" id="work">
-<div class="grid grid-cols-12 gap-6">
-<div class="col-span-12 md:col-span-3 mb-12 md:mb-0">
-<div class="sticky top-32 reveal-up">
-<span class="font-label uppercase tracking-[0.2rem] text-primary block label-line">FEATURED WORK</span>
-<span class="text-xs text-white/40 block mt-1 font-light">注目の作品</span>
-</div>
-</div>
-<div class="col-span-12 md:col-span-9">
-<h2 class="font-headline text-4xl md:text-7xl font-black uppercase tracking-tighter mb-20 leading-tight reveal-up">
-                    REAL PROJECTS. SHIPPED <br/> END-TO-END, BUILT SOLO.
-                </h2>
-<div class="border-t border-white">
-<!-- Project Rows with staggered reveal -->
-<a href="https://github.com/4rch1t/CollabXATMP3" target="_blank" rel="noopener noreferrer"
-   class="reveal-up stagger-item project-row group relative flex justify-between items-center py-10 px-4 border-b border-white hover:bg-primary transition-colors duration-300 cursor-pointer"
-   data-preview-img="assets/images/collabx.png"
-   data-preview-name="CollabX"
-   data-preview-desc="Real-time collaboration platform with chat, task boards &amp; file rooms. Built end-to-end with MERN + Socket.io."
-   data-preview-tags="React,Socket.io,MongoDB,Node.js">
-<div class="flex items-baseline gap-8">
-<span class="font-headline text-2xl md:text-4xl font-bold text-white/30 group-hover:text-black">01</span>
-<h3 class="font-headline text-3xl md:text-6xl font-black uppercase tracking-tighter group-hover:text-black">CollabX</h3>
-</div>
-<span class="material-symbols-outlined text-4xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
-</a>
-<a href="https://github.com/4rch1t/PixelGuard_AI" target="_blank" rel="noopener noreferrer"
-   class="reveal-up stagger-item project-row group relative flex justify-between items-center py-10 px-4 border-b border-white hover:bg-primary transition-colors duration-300 cursor-pointer"
-   data-preview-img="assets/images/pixelguard.png"
-   data-preview-name="PixelGuardAI"
-   data-preview-desc="Deep learning forgery detector using ResNet-50 + Grad-CAM heatmaps to localize tampered image regions."
-   data-preview-tags="PyTorch,ResNet-50,Grad-CAM,Python">
-<div class="flex items-baseline gap-8">
-<span class="font-headline text-2xl md:text-4xl font-bold text-white/30 group-hover:text-black">02</span>
-<h3 class="font-headline text-3xl md:text-6xl font-black uppercase tracking-tighter group-hover:text-black">PixelGuardAI</h3>
-</div>
-<span class="material-symbols-outlined text-4xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
-</a>
-<a href="https://github.com/4rch1t/SkyOptima" target="_blank" rel="noopener noreferrer"
-   class="reveal-up stagger-item project-row group relative flex justify-between items-center py-10 px-4 border-b border-white hover:bg-primary transition-colors duration-300 cursor-pointer"
-   data-preview-img="assets/images/skyoptima.png"
-   data-preview-name="SkyOptima"
-   data-preview-desc="Air traffic control simulator in Java — runway queuing, route management, and real-time collision avoidance logic."
-   data-preview-tags="Java,OOP,Simulation,Algorithms">
-<div class="flex items-baseline gap-8">
-<span class="font-headline text-2xl md:text-4xl font-bold text-white/30 group-hover:text-black">03</span>
-<h3 class="font-headline text-3xl md:text-6xl font-black uppercase tracking-tighter group-hover:text-black">SkyOptima</h3>
-</div>
-<span class="material-symbols-outlined text-4xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
-</a>
-<a href="https://github.com/4rch1t/Kanby" target="_blank" rel="noopener noreferrer"
-   class="reveal-up stagger-item project-row group relative flex justify-between items-center py-10 px-4 border-b border-white hover:bg-primary transition-colors duration-300 cursor-pointer"
-   data-preview-img="assets/images/kanby.png"
-   data-preview-name="Kanby"
-   data-preview-desc="Kanban task manager with drag-and-drop boards, multi-column workflows, and persistent card state."
-   data-preview-tags="React,Node.js,MongoDB,DnD">
-<div class="flex items-baseline gap-8">
-<span class="font-headline text-2xl md:text-4xl font-bold text-white/30 group-hover:text-black">04</span>
-<h3 class="font-headline text-3xl md:text-6xl font-black uppercase tracking-tighter group-hover:text-black">Kanby</h3>
-</div>
-<span class="material-symbols-outlined text-4xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
-</a>
-<a href="https://github.com/4rch1t/KhelYuva" target="_blank" rel="noopener noreferrer"
-   class="reveal-up stagger-item project-row group relative flex justify-between items-center py-10 px-4 border-b border-white hover:bg-primary transition-colors duration-300 cursor-pointer"
-   data-preview-img="assets/images/khelyuva.jpg"
-   data-preview-name="KhelYuva"
-   data-preview-desc="KhelYuva is a sports engagement platform that promotes youth participation by enabling players to explore, register, and interact with sports activities through an intuitive interface."
-   data-preview-tags="React,TypeScript,Node.js,MongoDB">
-<div class="flex items-baseline gap-8">
-<span class="font-headline text-2xl md:text-4xl font-bold text-white/30 group-hover:text-black">05</span>
-<h3 class="font-headline text-3xl md:text-6xl font-black uppercase tracking-tighter group-hover:text-black">KhelYuva</h3>
-</div>
-<span class="material-symbols-outlined text-4xl group-hover:text-black transition-transform group-hover:rotate-45">north_east</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Scrolling Marquee -->
-<div class="overflow-hidden border-t border-b border-white/10 bg-black select-none" aria-hidden="true">
-<div class="marquee-wrap py-4">
-<div class="flex w-max marquee-track items-center">
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">React</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">TypeScript</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">PyTorch</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Node.js</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Supabase</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Deep Learning</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">MongoDB</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Socket.io</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Python</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">TailwindCSS</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">React</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">TypeScript</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">PyTorch</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Node.js</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Supabase</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Deep Learning</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">MongoDB</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Socket.io</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">Python</span><span class="text-primary/30 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-white/20 whitespace-nowrap px-8 tracking-widest">TailwindCSS</span><span class="text-primary/30 px-3">✦</span>
-</div>
-</div>
-<div class="marquee-wrap py-4 border-t border-white/5">
-<div class="flex w-max marquee-track-rev items-center">
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Full-Stack</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">MERN</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">REST APIs</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">PostgreSQL</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Docker</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">ResNet</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">ML Pipelines</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Git</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Grad-CAM</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Comp. Prog</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Full-Stack</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">MERN</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">REST APIs</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">PostgreSQL</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Docker</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">ResNet</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">ML Pipelines</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Git</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Grad-CAM</span><span class="text-white/10 px-3">✦</span>
-<span class="font-headline font-black text-sm uppercase text-primary/20 whitespace-nowrap px-8 tracking-widest">Comp. Prog</span><span class="text-white/10 px-3">✦</span>
-</div>
-</div>
-</div>
-<!-- Expertise Section -->
+<!-- ================= STACK ================= -->
 <section id="expertise" class="bg-black py-24 px-6 border-t border-white overflow-hidden">
-<div class="grid grid-cols-12 gap-6 mb-24">
-<div class="col-span-12 md:col-span-3">
-<span class="font-label uppercase tracking-[0.2rem] text-primary block reveal-up label-line">MY EXPERTISE</span>
-<span class="text-xs text-white/40 block mt-1 font-light reveal-up">専門知識</span>
-</div>
-<div class="col-span-12 md:col-span-9">
-<h2 class="font-headline text-4xl md:text-7xl font-black uppercase tracking-tighter leading-tight reveal-up">
-                    BUILDING FULL-STACK PRODUCTS <br/> POWERED BY REAL ML PIPELINES
-                </h2>
-</div>
-</div>
-<!-- Banner Image Section -->
-<div class="relative w-full h-[614px] bg-primary flex items-center justify-center overflow-hidden mb-24 reveal-scale">
-<div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-<span class="text-[20rem] md:text-[40rem] font-black text-black/10 leading-none">人工知能</span>
-</div>
-<div class="relative z-10 w-full px-12 h-full flex flex-col justify-end pb-12">
-<div class="flex justify-between items-end w-full">
-<span class="font-headline font-black text-3xl md:text-6xl text-black">// 01</span>
-<h3 class="text-huge font-headline font-black uppercase tracking-tighter text-black truncate translate-y-1/4">CREATE</h3>
-</div>
-</div>
-<img class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-multiply" alt="Archit Kumar Sahoo" src="assets/images/profile.png"/>
-</div>
-<!-- Skills Detail Section -->
-<div class="grid grid-cols-1 md:grid-cols-2 border-t border-white">
-<!-- Column 01 -->
-<div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white reveal-left">
-<div class="flex justify-between items-start mb-16">
-<span class="font-headline text-8xl md:text-[12rem] font-black text-white leading-none reveal-up count-target" data-count="1">01</span>
-<div class="text-right reveal-up">
-<span class="font-label uppercase tracking-widest text-primary text-sm font-bold block">INTELLIGENCE</span>
-<span class="text-[10px] text-white/40 uppercase block">領域 01</span>
-</div>
-</div>
-<ul class="space-y-6">
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">PyTorch &amp; Deep Learning</span>
-<span class="text-primary text-xs">ADVANCED</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">ResNet / Grad-CAM Models</span>
-<span class="text-primary text-xs">APPLIED</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">Prompt Engineering</span>
-<span class="text-primary text-xs">SPECIALIST</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">TensorFlow &amp; ML Pipelines</span>
-<span class="text-primary text-xs">CORE</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">PCA / KNN / EM Algorithm</span>
-<span class="text-primary text-xs">ACADEMIC</span>
-</li>
-</ul>
-</div>
-<!-- Column 02 -->
-<div class="p-8 md:p-12 reveal-right">
-<div class="flex justify-between items-start mb-16">
-<span class="font-headline text-8xl md:text-[12rem] font-black text-white leading-none reveal-up count-target" data-count="2">02</span>
-<div class="text-right reveal-up">
-<span class="font-label uppercase tracking-widest text-primary text-sm font-bold block">ARCHITECTURE</span>
-<span class="text-[10px] text-white/40 uppercase block">領域 02</span>
-</div>
-</div>
-<ul class="space-y-6">
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">MERN Stack Development</span>
-<span class="text-primary text-xs">FULL-CYCLE</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">TypeScript &amp; REST APIs</span>
-<span class="text-primary text-xs">PRODUCTION</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">Socket.io Real-time Systems</span>
-<span class="text-primary text-xs">SHIPPED</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">PostgreSQL &amp; Supabase</span>
-<span class="text-primary text-xs">OPERATIONAL</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">Git, Docker &amp; DevOps</span>
-<span class="text-primary text-xs">GROWING</span>
-</li>
-<li class="flex justify-between items-center border-b border-white/20 pb-4 reveal-up stagger-item">
-<span class="font-headline text-2xl uppercase tracking-tighter">Competitive Programming</span>
-<span class="text-primary text-xs">ACTIVE</span>
-</li>
-</ul>
-</div>
-</div>
+    <div class="grid grid-cols-12 gap-6 mb-20">
+        <div class="col-span-12 md:col-span-3">
+            <span class="font-mono uppercase tracking-[0.2rem] text-primary block reveal-up label-line text-sm">THE STACK</span>
+            <span class="text-xs text-white/40 block mt-1 font-light reveal-up">専門知識</span>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+            <h2 class="font-headline text-4xl md:text-7xl font-bold uppercase tracking-tighter leading-[0.95] reveal-up">
+                Full-stack products <br/> powered by real ML
+            </h2>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="relative w-full h-[420px] md:h-[560px] bg-primary flex items-center justify-center overflow-hidden mb-20 reveal-scale" id="banner">
+        <img class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-multiply" alt="" src="assets/images/profile.png"/>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+            <span class="text-[14rem] md:text-[34rem] font-bold text-black/10 leading-none whitespace-nowrap" id="banner-kanji">人工知能</span>
+        </div>
+        <div class="relative z-10 w-full px-8 md:px-12 h-full flex flex-col justify-end pb-10">
+            <div class="flex justify-between items-end w-full">
+                <span class="font-mono font-bold text-xl md:text-3xl text-black">// BUILD · TEST · SHIP</span>
+                <h3 class="text-huge font-headline font-bold uppercase tracking-tighter text-black translate-y-1/4 hidden md:block">SHIP</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/20">
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">01 · Languages</span><span class="text-white/30 text-xs">言語</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">Swift</span><span class="chip">SQL</span><span class="chip">HTML/CSS</span></div>
+        </div>
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">02 · Web / Backend</span><span class="text-white/30 text-xs">バックエンド</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">React</span><span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">REST</span><span class="chip">WebSockets</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span></div>
+        </div>
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">03 · AI / ML</span><span class="text-white/30 text-xs">人工知能</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">CoreML</span><span class="chip">OpenAI API</span><span class="chip">Grad-CAM</span><span class="chip">Forecasting</span><span class="chip">Predictive modelling</span></div>
+        </div>
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">04 · Infra / Tools</span><span class="text-white/30 text-xs">ツール</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">Automated testing</span><span class="chip">Linux</span><span class="chip">Synology DSM</span><span class="chip">Agile</span></div>
+        </div>
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">05 · Apple platforms</span><span class="text-white/30 text-xs">iOS</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">SwiftUI</span><span class="chip">SpriteKit</span><span class="chip">CoreML</span><span class="chip">Xcode</span></div>
+        </div>
+        <div class="p-8 border-r border-b border-white/20 reveal-up stagger-item">
+            <div class="flex justify-between mb-6"><span class="font-mono text-primary text-xs uppercase tracking-widest">06 · CS Fundamentals</span><span class="text-white/30 text-xs">基礎</span></div>
+            <div class="flex flex-wrap gap-2"><span class="chip">DSA</span><span class="chip">Complexity analysis</span><span class="chip">OOD</span><span class="chip">Operating systems</span><span class="chip">C++ CP · DP, seg trees, graphs</span></div>
+        </div>
+    </div>
 </section>
-<!-- CTA Section -->
-<section id="cta" class="py-40 px-6 bg-primary flex flex-col items-center justify-center text-center overflow-hidden">
-<h2 class="font-headline text-6xl md:text-9xl font-black uppercase tracking-tighter text-black leading-none mb-12 reveal-up">
-            GOT AN IDEA? <br/> LET'S BUILD IT.
-        </h2>
-<div class="reveal-up flex flex-col sm:flex-row items-center gap-6" style="transition-delay: 0.3s;">
-<a href="https://www.linkedin.com/in/architkumarsahoo/" target="_blank" rel="noopener noreferrer" class="bg-black text-primary px-12 py-6 font-headline font-bold text-2xl md:text-4xl uppercase tracking-tighter hover:bg-white hover:text-black transition-all active:scale-95 inline-block magnetic-btn">
-                START A CONVERSATION
-            </a>
-<a href="https://docs.google.com/document/d/1yPMkUqWV3E_n2MWBGIyLXzIOH1-I08QqRmTcA7d3G6c/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="border-2 border-black text-black px-12 py-6 font-headline font-bold text-2xl md:text-4xl uppercase tracking-tighter hover:bg-black hover:text-primary transition-all active:scale-95 inline-flex items-center gap-3 magnetic-btn">
-                <span class="material-symbols-outlined text-3xl">description</span>
-                RESUME
-            </a>
-</div>
+
+<!-- ================= WINS + EDUCATION ================= -->
+<section id="wins" class="bg-black py-24 px-6 border-t border-white">
+    <div class="grid grid-cols-12 gap-6 mb-16">
+        <div class="col-span-12 md:col-span-3">
+            <span class="font-mono uppercase tracking-[0.2rem] text-primary block reveal-up label-line text-sm">WINS &amp; SCHOOL</span>
+            <span class="text-xs text-white/40 block mt-1 font-light reveal-up">実績</span>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+            <h2 class="font-headline text-4xl md:text-7xl font-bold uppercase tracking-tighter leading-[0.95] reveal-up">
+                Hackathons, <br/> and the receipts
+            </h2>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        <div class="card p-8 min-h-[220px] flex flex-col justify-between reveal-up stagger-item">
+            <span class="font-mono text-xs text-white/40 relative z-10">Smart India Hackathon (Internal)</span>
+            <div class="relative z-10"><div class="metric text-5xl xl:text-6xl text-primary whitespace-nowrap">TOP 50</div><div class="text-white/60 text-sm mt-2">Ranked 19th</div></div>
+        </div>
+        <div class="card p-8 min-h-[220px] flex flex-col justify-between reveal-up stagger-item">
+            <span class="font-mono text-xs text-white/40 relative z-10">Tech Mesh Grand Prix 2025</span>
+            <div class="relative z-10"><div class="metric text-5xl xl:text-6xl text-primary whitespace-nowrap">TOP 8</div><div class="text-white/60 text-sm mt-2">Finalist</div></div>
+        </div>
+        <div class="card p-8 min-h-[220px] flex flex-col justify-between reveal-up stagger-item">
+            <span class="font-mono text-xs text-white/40 relative z-10">Hackstorm’26</span>
+            <div class="relative z-10"><div class="metric text-4xl xl:text-5xl text-primary">FINALIST</div><div class="text-white/60 text-sm mt-2">Final round</div></div>
+        </div>
+        <div class="card p-8 min-h-[220px] flex flex-col justify-between reveal-up stagger-item">
+            <span class="font-mono text-xs text-white/40 relative z-10">NPTEL · IIT Kharagpur</span>
+            <div class="relative z-10"><div class="metric text-5xl xl:text-6xl text-primary">JAVA</div><div class="text-white/60 text-sm mt-2">Certified</div></div>
+        </div>
+    </div>
+
+    <div class="card p-8 md:p-12 reveal-up">
+        <div class="relative z-10 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+            <div>
+                <span class="font-mono text-xs text-white/40 uppercase tracking-widest">Education · 2024 — 2028</span>
+                <h3 class="font-headline text-3xl md:text-5xl font-bold uppercase tracking-tighter mt-3">SRM Institute of Science &amp; Technology</h3>
+                <p class="text-primary font-mono uppercase tracking-[0.15rem] text-xs mt-3 mb-6">B.Tech Artificial Intelligence · Chennai</p>
+                <div class="flex flex-wrap gap-2"><span class="tag">Machine Learning</span><span class="tag">DSA</span><span class="tag">DAA</span><span class="tag">Complexity</span><span class="tag">OOP</span><span class="tag">Operating Systems</span><span class="tag">Automata Theory</span></div>
+            </div>
+            <div class="md:text-right">
+                <div class="metric text-7xl md:text-9xl text-primary"><span data-count="8.85" data-decimals="2">0</span></div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-2">CGPA</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="cta" class="py-32 md:py-40 px-6 bg-primary flex flex-col items-center justify-center text-center overflow-hidden relative">
+    <div class="absolute inset-0 grid-bg opacity-30 pointer-events-none" style="background-image:linear-gradient(rgba(0,0,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.12) 1px,transparent 1px)"></div>
+    <span class="relative font-mono text-black/70 uppercase tracking-[0.3rem] text-xs mb-8 reveal-up">Open to SWE &amp; ML roles</span>
+    <h2 class="relative font-headline text-6xl md:text-9xl font-bold uppercase tracking-tighter text-black leading-[0.9] mb-12 reveal-up">
+        Got an idea? <br/> Let's ship it.
+    </h2>
+    <div class="relative reveal-up flex flex-col sm:flex-row items-center gap-4 md:gap-6" style="transition-delay:.3s">
+        <button id="copy-email" class="bg-black text-primary px-8 md:px-12 py-5 md:py-6 font-headline font-bold text-xl md:text-3xl uppercase tracking-tighter hover:bg-white hover:text-black transition-all active:scale-95 inline-flex items-center gap-3 magnetic-btn">
+            <span class="material-symbols-outlined text-3xl">mail</span>
+            <span id="copy-email-label">kumararchit410@gmail.com</span>
+        </button>
+        <a href="https://docs.google.com/document/d/1yPMkUqWV3E_n2MWBGIyLXzIOH1-I08QqRmTcA7d3G6c/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="border-2 border-black text-black px-8 md:px-12 py-5 md:py-6 font-headline font-bold text-xl md:text-3xl uppercase tracking-tighter hover:bg-black hover:text-primary transition-all active:scale-95 inline-flex items-center gap-3 magnetic-btn">
+            <span class="material-symbols-outlined text-3xl">description</span>
+            Resume
+        </a>
+    </div>
+    <p class="relative font-mono text-black/60 text-xs mt-8 reveal-up">click to copy · or press <kbd class="border border-black/30 px-1.5 py-0.5">⌘K</kbd> anywhere</p>
 </section>
 </main>
+
 <!-- Footer -->
-<footer class="w-full py-12 px-6 flex flex-col items-center gap-8 bg-black border-t border-white text-center">
-<div class="text-[#FF3D00] font-black text-lg font-['Space_Grotesk'] uppercase tracking-tighter">ARCHIT</div>
-<div class="flex gap-8">
-<a class="font-['Inter'] uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition-all duration-300 ease-in-out" href="https://www.linkedin.com/in/architkumarsahoo/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-<a class="font-['Inter'] uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition-all duration-300 ease-in-out" href="https://github.com/4rch1t" target="_blank" rel="noopener noreferrer">GITHUB</a>
-<a class="font-['Inter'] uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition-all duration-300 ease-in-out" href="https://leetcode.com/u/4rch1tt/" target="_blank" rel="noopener noreferrer">LEETCODE</a>
-</div>
-<div class="font-['Inter'] uppercase tracking-[0.15rem] text-[10px] text-white/50">© 2026 ARCHIT KUMAR SAHOO — ALL RIGHTS RESERVED</div>
+<footer class="w-full py-12 px-6 flex flex-col md:flex-row items-center justify-between gap-6 bg-black border-t border-white">
+    <div class="text-[#FF3D00] font-bold text-lg font-headline uppercase tracking-tighter">ARCHIT KUMAR SAHOO</div>
+    <div class="flex gap-8">
+        <a class="uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition" href="https://www.linkedin.com/in/architkumarsahoo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition" href="https://github.com/4rch1t" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition" href="https://leetcode.com/u/4rch1tt/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a class="uppercase tracking-[0.15rem] text-[10px] text-white hover:text-[#FF3D00] underline decoration-1 underline-offset-4 transition" href="mailto:kumararchit410@gmail.com">Email</a>
+    </div>
+    <div class="font-mono uppercase tracking-[0.15rem] text-[10px] text-white/50">© 2026 — Built by hand, shipped from Chennai</div>
 </footer>
 
-<!-- Back to Top -->
-<div class="back-to-top" id="back-to-top">
-<span class="material-symbols-outlined">arrow_upward</span>
-</div>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
 
 <script>
-    // ===== Intersection Observer for Scroll Reveals =====
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -50px 0px',
-        threshold: 0.1
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL = 'kumararchit410@gmail.com';
+
+// ===== Boot sequence (once per session) =====
+(function () {
+    const boot = document.getElementById('boot');
+    const log = document.getElementById('boot-log');
+    const bar = document.getElementById('boot-bar');
+    const finish = () => {
+        boot.classList.add('done');
+        document.body.classList.remove('booting');
+        setTimeout(() => boot.remove(), 1000);
     };
+    if (REDUCED || sessionStorage.getItem('booted')) { boot.remove(); document.body.classList.remove('booting'); return; }
+    sessionStorage.setItem('booted', '1');
+    const lines = [
+        ['> booting archit.sys', ''],
+        ['> mounting /experience ............ ', 'ok'],
+        ['> deploying 4 tools to prod ....... ', 'ok'],
+        ['> running 150+ tests .............. ', 'pass'],
+        ['> loading model (93.7% acc) ....... ', 'ok'],
+        ['> ready.', ''],
+    ];
+    let i = 0;
+    (function next() {
+        if (i >= lines.length) { setTimeout(finish, 250); return; }
+        const [t, s] = lines[i];
+        log.innerHTML += t + (s ? `<span class="ok">${s}</span>` : '') + '\n';
+        i++; bar.style.width = (i / lines.length * 100) + '%';
+        setTimeout(next, 150 + Math.random() * 90);
+    })();
+    boot.addEventListener('click', finish);
+})();
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
+// ===== Reveal observer =====
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); }),
+    { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+document.querySelectorAll('.reveal-up, .reveal-scale, .label-line').forEach(el => io.observe(el));
+
+// ===== Word-by-word h2 reveal =====
+document.querySelectorAll('section h2.font-headline').forEach(h2 => {
+    const parts = h2.innerHTML.split(/(<br\s*\/?>)/gi);
+    h2.innerHTML = '';
+    let delay = 0;
+    parts.forEach(part => {
+        if (/<br/i.test(part)) { h2.appendChild(document.createElement('br')); return; }
+        part.trim().split(/\s+/).forEach(word => {
+            if (!word) return;
+            const box = document.createElement('span'); box.className = 'word-box';
+            const inner = document.createElement('span'); inner.className = 'word-inner';
+            inner.style.transitionDelay = delay + 's'; inner.innerHTML = word; delay += 0.06;
+            box.appendChild(inner); h2.appendChild(box); h2.appendChild(document.createTextNode(' '));
         });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal-up, .reveal-scale, .reveal-left, .reveal-right, .reveal-float').forEach(el => {
-        observer.observe(el);
     });
+    h2.classList.add('split-ready');
+});
 
-    // ===== Parallax Effect for Hero =====
+// ===== Typewriter =====
+(function () {
+    const el = document.getElementById('typer');
+    const words = ['production tools.', 'ML pipelines.', 'secure APIs.', 'iOS games.', 'things that ship.'];
+    if (REDUCED) { el.textContent = words[0]; return; }
+    let w = 0, c = 0, del = false;
+    (function tick() {
+        const word = words[w];
+        c += del ? -1 : 1;
+        el.textContent = word.slice(0, c);
+        let t = del ? 35 : 70;
+        if (!del && c === word.length) { del = true; t = 1600; }
+        else if (del && c === 0) { del = false; w = (w + 1) % words.length; t = 300; }
+        setTimeout(tick, t);
+    })();
+})();
+
+// ===== Local clock =====
+(function () {
+    const el = document.getElementById('clock');
+    const f = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+    const upd = () => el.textContent = f.format(new Date()) + ' IST';
+    upd(); setInterval(upd, 30000);
+})();
+
+// ===== Scroll-driven bits =====
+(function () {
     const heroTitle = document.getElementById('hero-title');
-    let ticking = false;
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                const scrolled = window.pageYOffset;
-
-                // Hero parallax
-                if (heroTitle && scrolled < window.innerHeight) {
-                    heroTitle.style.transform = `translateY(${scrolled * 0.15}px)`;
-                }
-
-                // Header shrink
-                const header = document.getElementById('site-header');
-                if (header) {
-                    header.classList.toggle('scrolled', scrolled > 80);
-                }
-
-                // Back to top visibility
-                const backToTop = document.getElementById('back-to-top');
-                if (backToTop) {
-                    backToTop.classList.toggle('visible', scrolled > 600);
-                }
-
-                // Active nav link highlighting
-                updateActiveNav();
-
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
-
-    // ===== Active Nav Link Highlighting =====
+    const heroBg = document.getElementById('hero-bg');
+    const header = document.getElementById('site-header');
+    const btt = document.getElementById('back-to-top');
+    const bar = document.getElementById('scroll-progress');
+    const tl = document.getElementById('timeline');
+    const tlFill = document.getElementById('timeline-fill');
+    const tItems = [...document.querySelectorAll('.t-item')];
+    const kanji = document.getElementById('banner-kanji');
+    const banner = document.getElementById('banner');
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
+    let ticking = false;
 
-    function updateActiveNav() {
-        const scrollPos = window.scrollY + 150;
+    function update() {
+        const y = window.scrollY, vh = window.innerHeight;
+        if (!REDUCED && y < vh) {
+            heroTitle.style.transform = `translateY(${y * 0.18}px)`;
+            heroBg.style.transform = `scale(1.05) translateY(${y * 0.08}px)`;
+        }
+        header.classList.toggle('scrolled', y > 80);
+        btt.classList.toggle('visible', y > 600);
+        bar.style.width = (y / (document.documentElement.scrollHeight - vh) * 100) + '%';
 
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
+        // timeline fill
+        const r = tl.getBoundingClientRect();
+        const prog = Math.min(Math.max((vh * 0.6 - r.top) / r.height, 0), 1);
+        tlFill.style.height = (prog * 100) + '%';
+        tItems.forEach(it => {
+            const ir = it.getBoundingClientRect();
+            it.classList.toggle('lit', ir.top + 50 < vh * 0.6);
+        });
 
-            if (scrollPos >= top && scrollPos < top + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active-link');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('active-link');
-                    }
-                });
+        // banner kanji drift
+        if (!REDUCED) {
+            const br = banner.getBoundingClientRect();
+            if (br.bottom > 0 && br.top < vh) kanji.style.transform = `translateX(${(br.top - vh / 2) * 0.25}px)`;
+        }
+
+        // active nav
+        const pos = y + 150;
+        sections.forEach(s => {
+            if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {
+                navLinks.forEach(l => l.classList.toggle('active-link', l.getAttribute('href') === '#' + s.id));
             }
         });
+        ticking = false;
     }
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+    update();
+})();
 
-    // ===== Mobile Menu Toggle =====
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuOpen = document.getElementById('menu-open');
-    const menuClose = document.getElementById('menu-close');
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+// ===== Count-up =====
+(function () {
+    const ob = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting || e.target.dataset.done) return;
+        e.target.dataset.done = '1';
+        const target = parseFloat(e.target.dataset.count);
+        const dec = parseInt(e.target.dataset.decimals || '0');
+        const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN');
+        if (REDUCED) { e.target.textContent = fmt(target); return; }
+        const t0 = performance.now();
+        (function tick(now) {
+            const p = Math.min((now - t0) / 1400, 1);
+            e.target.textContent = fmt((1 - Math.pow(1 - p, 3)) * target);
+            if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+    }), { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => ob.observe(el));
+})();
 
-    if (menuOpen && mobileMenu) {
-        menuOpen.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        });
-    }
+// ===== Marquees =====
+(function () {
+    const a = ['NestJS', 'PostgreSQL', 'PyTorch', 'Docker', 'FastAPI', 'SwiftUI', 'React', 'TypeScript', 'OpenAI Vision', 'Redis', 'CoreML', 'Socket.io'];
+    const b = ['Argon2id', 'Grad-CAM', 'EfficientNet', 'Zoho APIs', 'RabbitMQ', 'Segment trees', '150+ tests', 'Nightly backups', 'SpriteKit', 'KYC / AML', 'CI/CD', 'C++'];
+    const fill = (id, items, cls, sep) => {
+        const html = items.map(t => `<span class="font-headline font-bold text-sm uppercase ${cls} whitespace-nowrap px-8 tracking-widest">${t}</span><span class="${sep} px-3">✦</span>`).join('');
+        document.getElementById(id).innerHTML = html + html;
+    };
+    fill('mq1', a, 'text-white/25', 'text-primary/40');
+    fill('mq2', b, 'text-primary/30', 'text-white/10');
+})();
 
-    function closeMobileMenu() {
-        if (mobileMenu) {
-            mobileMenu.classList.remove('open');
-            document.body.style.overflow = '';
+// ===== Card spotlight + tilt =====
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        if (!REDUCED && e.pointerType === 'mouse') {
+            const rx = ((y / r.height) - .5) * -4, ry = ((x / r.width) - .5) * 4;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
         }
-    }
-
-    if (menuClose) menuClose.addEventListener('click', closeMobileMenu);
-    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
-
-    // ===== Back to Top =====
-    const backToTopBtn = document.getElementById('back-to-top');
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // ===== Magnetic Button Effect =====
-    document.querySelectorAll('.magnetic-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0)';
-        });
     });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
 
-    // ===== Floating Project Preview =====
-    (function () {
-        const card  = document.getElementById('project-preview');
-        const pImg  = document.getElementById('preview-img');
-        const pName = document.getElementById('preview-name');
-        const pDesc = document.getElementById('preview-desc');
-        const pTags = document.getElementById('preview-tags');
-        if (!card) return;
+// ===== Sparkline draw-in =====
+(function () {
+    const p = document.querySelector('.spark');
+    if (!p) return;
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    p.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1)';
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { p.style.strokeDashoffset = 0; o.disconnect(); } }), { threshold: .5 }).observe(p);
+})();
 
-        const CARD_W = 300;
-        const OFFSET_X = 24;
-        const OFFSET_Y = -60;
-
-        let mouseX = 0, mouseY = 0;
-        let cardX = 0, cardY = 0;
-        let visible = false;
+// ===== Text scramble on hover =====
+(function () {
+    const chars = '!<>-_\\/[]{}—=+*^?#01';
+    document.querySelectorAll('.scramble').forEach(el => {
+        const final = el.dataset.text;
         let raf;
-
-        function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
-
-        function tick() {
-            cardX += (mouseX - cardX) * 0.14;
-            cardY += (mouseY - cardY) * 0.14;
-            const maxX = window.innerWidth - CARD_W - 16;
-            const maxY = window.innerHeight - card.offsetHeight - 16;
-            card.style.transform = `translate(${clamp(cardX, 16, maxX)}px, ${clamp(cardY, 16, maxY)}px) translateY(0)`;
-            if (visible) raf = requestAnimationFrame(tick);
-        }
-
-        document.querySelectorAll('[data-preview-img]').forEach(row => {
-            row.addEventListener('mouseenter', () => {
-                pImg.src  = row.dataset.previewImg;
-                pImg.alt  = row.dataset.previewName;
-                pName.textContent = row.dataset.previewName;
-                pDesc.textContent = row.dataset.previewDesc;
-                pTags.innerHTML = row.dataset.previewTags
-                    .split(',')
-                    .map(t => `<span class="preview-tag">${t.trim()}</span>`)
-                    .join('');
-                card.classList.add('visible');
-                visible = true;
-                cancelAnimationFrame(raf);
-                raf = requestAnimationFrame(tick);
-            });
-
-            row.addEventListener('mousemove', e => {
-                mouseX = e.clientX + OFFSET_X;
-                mouseY = e.clientY + OFFSET_Y;
-            });
-
-            row.addEventListener('mouseleave', () => {
-                card.classList.remove('visible');
-                visible = false;
-                cancelAnimationFrame(raf);
-            });
-        });
-    })();
-
-    // ===== Smooth Reveal on DOMContentLoaded =====
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.animate-hero').forEach(el => el.classList.add('active'));
-
-        // Word-by-word reveal for section H2 headings
-        document.querySelectorAll('section h2.font-headline').forEach(h2 => {
-            const parts = h2.innerHTML.split(/(<br\s*\/?>)/gi);
-            h2.innerHTML = '';
-            let delay = 0;
-            parts.forEach(part => {
-                if (/<br/i.test(part)) { h2.appendChild(document.createElement('br')); return; }
-                part.trim().split(/\s+/).forEach(word => {
-                    if (!word) return;
-                    const box = document.createElement('span');
-                    box.className = 'word-box';
-                    const inner = document.createElement('span');
-                    inner.className = 'word-inner';
-                    inner.style.transitionDelay = delay + 's';
-                    inner.textContent = word;
-                    delay += 0.07;
-                    box.appendChild(inner);
-                    h2.appendChild(box);
-                    h2.appendChild(document.createTextNode(' '));
-                });
-            });
-            h2.classList.add('split-ready');
+        el.addEventListener('mouseenter', () => {
+            if (REDUCED) return;
+            let frame = 0;
+            cancelAnimationFrame(raf);
+            (function run() {
+                el.textContent = final.split('').map((ch, i) => i < frame / 2 ? ch : chars[Math.floor(Math.random() * chars.length)]).join('');
+                frame++;
+                if (frame / 2 <= final.length) raf = requestAnimationFrame(run); else el.textContent = final;
+            })();
         });
     });
+})();
 
-    // ===== Scroll Progress Bar =====
-    (function() {
-        const bar = document.getElementById('scroll-progress');
-        if (!bar) return;
-        window.addEventListener('scroll', () => {
-            bar.style.width = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
-        }, { passive: true });
-    })();
+// ===== Mobile menu =====
+(function () {
+    const m = document.getElementById('mobile-menu');
+    const close = () => { m.classList.remove('open'); document.body.style.overflow = ''; };
+    document.getElementById('menu-open').addEventListener('click', () => { m.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('menu-close').addEventListener('click', close);
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', close));
+})();
 
-    // ===== Custom Cursor — Sharp Brutalist =====
-    (function() {
-        const canvas = document.getElementById('cursor-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let W, H;
-        function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
+document.getElementById('back-to-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-        const RED = '#FF3D00';
-        const RED_A = (a) => `rgba(255,61,0,${a})`;
+// ===== Magnetic buttons =====
+document.querySelectorAll('.magnetic-btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.15}px, ${(e.clientY - r.top - r.height / 2) * 0.15}px)`;
+    });
+    btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
 
-        let mx = W / 2, my = H / 2;
-        let bx = mx, by = my;          // lagged box position
-        let targetS = 28, curS = 28;   // box half-size
-        let ripples = [];
-        let trail = [];
-        let isHovering = false;
-        let cursorVisible = false;
+// ===== Toast + copy email =====
+function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+}
+async function copyEmail() {
+    try { await navigator.clipboard.writeText(EMAIL); toast('✓ Email copied to clipboard'); }
+    catch { location.href = 'mailto:' + EMAIL; }
+}
+document.getElementById('copy-email').addEventListener('click', copyEmail);
 
-        window.addEventListener('mousemove', e => {
-            mx = e.clientX; my = e.clientY;
-            cursorVisible = true;
-            trail.unshift({ x: mx, y: my });
-            if (trail.length > 16) trail.pop();
-        }, { passive: true });
-
-        window.addEventListener('click', e => {
-            ripples.push({ x: e.clientX, y: e.clientY, age: 0 });
-        });
-
-        document.querySelectorAll('a, button, .project-row').forEach(el => {
-            el.addEventListener('mouseenter', () => { targetS = 44; isHovering = true; });
-            el.addEventListener('mouseleave', () => { targetS = 28; isHovering = false; });
-        });
-
-        document.body.style.cursor = 'none';
-
-        // Draw a corner-bracket at (cx, cy) with half-size s, arm length L
-        function drawBrackets(cx, cy, s, L, alpha) {
-            const corners = [
-                [-s, -s,  L,  0,  0,  L],
-                [ s, -s, -L,  0,  0,  L],
-                [-s,  s,  L,  0,  0, -L],
-                [ s,  s, -L,  0,  0, -L],
-            ];
-            ctx.strokeStyle = RED_A(alpha);
-            ctx.lineWidth = 1.5;
-            corners.forEach(([ox, oy, dx1, dy1, dx2, dy2]) => {
-                ctx.beginPath();
-                ctx.moveTo(cx + ox + dx1, cy + oy + dy1);
-                ctx.lineTo(cx + ox, cy + oy);
-                ctx.lineTo(cx + ox + dx2, cy + oy + dy2);
-                ctx.stroke();
-            });
+// ===== Command palette =====
+(function () {
+    const root = document.getElementById('cmdk');
+    const input = document.getElementById('cmdk-input');
+    const list = document.getElementById('cmdk-list');
+    const go = id => () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    const open = url => () => window.open(url, '_blank', 'noopener');
+    const cmds = [
+        { label: 'Go to Experience', hint: 'section', run: go('experience') },
+        { label: 'Go to Work', hint: 'section', run: go('work') },
+        { label: 'Go to Stack', hint: 'section', run: go('expertise') },
+        { label: 'Go to Wins & Education', hint: 'section', run: go('wins') },
+        { label: 'Copy email address', hint: 'action', run: copyEmail },
+        { label: 'Open resume', hint: 'link', run: open('https://docs.google.com/document/d/1yPMkUqWV3E_n2MWBGIyLXzIOH1-I08QqRmTcA7d3G6c/edit?usp=sharing') },
+        { label: 'Open GitHub', hint: 'link', run: open('https://github.com/4rch1t') },
+        { label: 'Open LinkedIn', hint: 'link', run: open('https://www.linkedin.com/in/architkumarsahoo/') },
+        { label: 'Open LeetCode', hint: 'link', run: open('https://leetcode.com/u/4rch1tt/') },
+        { label: 'Open VerifAI repo', hint: 'project', run: open('https://github.com/4rch1t/Verif-AI') },
+        { label: 'Open PixelGuardAI repo', hint: 'project', run: open('https://github.com/4rch1t/PixelGuard_AI') },
+        { label: 'Open CollabX live site', hint: 'project', run: open('https://collab-x-n32g.onrender.com') },
+        { label: 'Back to top', hint: 'nav', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+    ];
+    let filtered = cmds, sel = 0;
+    function render() {
+        const q = input.value.toLowerCase().trim();
+        filtered = cmds.filter(c => c.label.toLowerCase().includes(q));
+        sel = Math.min(sel, Math.max(filtered.length - 1, 0));
+        list.innerHTML = filtered.length
+            ? filtered.map((c, i) => `<li data-i="${i}" class="${i === sel ? 'sel' : ''}"><span>${c.label}</span><span class="hint">${c.hint}</span></li>`).join('')
+            : '<li><span>No results</span></li>';
+    }
+    function show() { root.classList.add('open'); input.value = ''; sel = 0; render(); setTimeout(() => input.focus(), 10); }
+    function hide() { root.classList.remove('open'); }
+    function exec(i) { const c = filtered[i]; if (!c) return; hide(); c.run(); }
+    window.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); root.classList.contains('open') ? hide() : show(); }
+        else if (root.classList.contains('open')) {
+            if (e.key === 'Escape') hide();
+            else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % filtered.length; render(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + filtered.length) % filtered.length; render(); }
+            else if (e.key === 'Enter') { e.preventDefault(); exec(sel); }
         }
+    });
+    input.addEventListener('input', () => { sel = 0; render(); });
+    list.addEventListener('mousemove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; render(); } });
+    list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) exec(+li.dataset.i); });
+    root.addEventListener('click', e => { if (e.target === root) hide(); });
+    document.getElementById('cmdk-btn').addEventListener('click', show);
+})();
 
-        function draw() {
-            ctx.clearRect(0, 0, W, H);
-            if (!cursorVisible) { requestAnimationFrame(draw); return; }
+// ===== Floating project preview (archive rows) =====
+(function () {
+    const card = document.getElementById('project-preview');
+    const pImg = document.getElementById('preview-img'), pName = document.getElementById('preview-name');
+    const pDesc = document.getElementById('preview-desc'), pTags = document.getElementById('preview-tags');
+    let mx = 0, my = 0, cx = 0, cy = 0, vis = false, raf;
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    function tick() {
+        cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
+        card.style.transform = `translate(${clamp(cx, 16, innerWidth - 316)}px, ${clamp(cy, 16, innerHeight - card.offsetHeight - 16)}px)`;
+        if (vis) raf = requestAnimationFrame(tick);
+    }
+    document.querySelectorAll('[data-preview-img]').forEach(row => {
+        row.addEventListener('mouseenter', e => {
+            pImg.src = row.dataset.previewImg; pImg.alt = row.dataset.previewName;
+            pName.textContent = row.dataset.previewName; pDesc.textContent = row.dataset.previewDesc;
+            pTags.innerHTML = row.dataset.previewTags.split(',').map(t => `<span class="preview-tag">${t.trim()}</span>`).join('');
+            cx = mx = e.clientX + 24; cy = my = e.clientY - 60;
+            card.classList.add('visible'); vis = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+        });
+        row.addEventListener('mousemove', e => { mx = e.clientX + 24; my = e.clientY - 60; });
+        row.addEventListener('mouseleave', () => { card.classList.remove('visible'); vis = false; cancelAnimationFrame(raf); });
+    });
+})();
 
-            // Ease lagged box
-            bx += (mx - bx) * 0.10;
-            by += (my - by) * 0.10;
-            curS += (targetS - curS) * 0.12;
-
-            // --- Sharp trail: connected line segments ---
-            if (trail.length > 1) {
-                ctx.beginPath();
-                ctx.moveTo(trail[0].x, trail[0].y);
-                for (let i = 1; i < trail.length; i++) ctx.lineTo(trail[i].x, trail[i].y);
-                ctx.strokeStyle = RED_A(0.22);
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            }
-
-            // --- Lagged outer square outline ---
-            const s = curS;
-            ctx.strokeStyle = isHovering ? RED_A(0.9) : RED_A(0.5);
-            ctx.lineWidth = 1;
-            ctx.strokeRect(bx - s, by - s, s * 2, s * 2);
-
-            // --- Corner brackets on outer square ---
-            drawBrackets(bx, by, s, 7, isHovering ? 1 : 0.7);
-
-            // --- Crosshair lines inside box (exact cursor pos) ---
-            const cLen = 6;
-            ctx.strokeStyle = RED_A(0.4);
-            ctx.lineWidth = 1;
-            // horizontal
-            ctx.beginPath();
-            ctx.moveTo(mx - s + 2, my);
-            ctx.lineTo(mx - cLen, my);
-            ctx.moveTo(mx + cLen, my);
-            ctx.lineTo(mx + s - 2, my);
-            // vertical
-            ctx.moveTo(mx, my - s + 2);
-            ctx.lineTo(mx, my - cLen);
-            ctx.moveTo(mx, my + cLen);
-            ctx.lineTo(mx, my + s - 2);
-            ctx.stroke();
-
-            // --- Core dot — sharp 3×3 square ---
-            ctx.fillStyle = RED;
-            ctx.fillRect(mx - 2, my - 2, 4, 4);
-
-            // --- Click ripples: expanding squares ---
+// ===== Custom cursor =====
+(function () {
+    if (matchMedia('(hover: none)').matches) return;
+    const canvas = document.getElementById('cursor-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, dpr = Math.min(devicePixelRatio || 1, 2);
+    function resize() { W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    resize(); addEventListener('resize', resize, { passive: true });
+    const A = a => `rgba(255,61,0,${a})`;
+    let mx = W / 2, my = H / 2, bx = mx, by = my, tS = 22, cS = 22, ripples = [], trail = [], hov = false, seen = false;
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; seen = true; trail.unshift({ x: mx, y: my }); if (trail.length > 14) trail.pop(); }, { passive: true });
+    addEventListener('click', e => ripples.push({ x: e.clientX, y: e.clientY, age: 0 }));
+    document.addEventListener('mouseover', e => { const h = !!e.target.closest('a, button, .card, .chip, input'); hov = h; tS = h ? 36 : 22; });
+    function brackets(cx, cy, s, L, a) {
+        ctx.strokeStyle = A(a); ctx.lineWidth = 1.5;
+        [[-s,-s,L,0,0,L],[s,-s,-L,0,0,L],[-s,s,L,0,0,-L],[s,s,-L,0,0,-L]].forEach(([ox,oy,dx1,dy1,dx2,dy2]) => {
+            ctx.beginPath(); ctx.moveTo(cx+ox+dx1, cy+oy+dy1); ctx.lineTo(cx+ox, cy+oy); ctx.lineTo(cx+ox+dx2, cy+oy+dy2); ctx.stroke();
+        });
+    }
+    (function draw() {
+        ctx.clearRect(0, 0, W, H);
+        if (seen) {
+            bx += (mx - bx) * 0.16; by += (my - by) * 0.16; cS += (tS - cS) * 0.15;
+            if (trail.length > 1) { ctx.beginPath(); ctx.moveTo(trail[0].x, trail[0].y); trail.forEach(p => ctx.lineTo(p.x, p.y)); ctx.strokeStyle = A(.2); ctx.lineWidth = 1; ctx.stroke(); }
+            brackets(bx, by, cS, 8, hov ? 1 : .7);
+            if (hov) { ctx.fillStyle = A(.08); ctx.fillRect(bx - cS, by - cS, cS * 2, cS * 2); }
+            ctx.fillStyle = '#FF3D00'; ctx.fillRect(mx - 2, my - 2, 4, 4);
             ripples = ripples.filter(r => r.age < 1);
-            ripples.forEach(r => {
-                r.age += 0.025;
-                const hs = r.age * 55;
-                const alpha = (1 - r.age) * 0.8;
-                ctx.strokeStyle = RED_A(alpha);
-                ctx.lineWidth = 1.5 * (1 - r.age) + 0.5;
-                ctx.strokeRect(r.x - hs, r.y - hs, hs * 2, hs * 2);
-                // Inner square
-                const hs2 = hs * 0.5;
-                ctx.strokeStyle = RED_A(alpha * 0.4);
-                ctx.lineWidth = 1;
-                ctx.strokeRect(r.x - hs2, r.y - hs2, hs2 * 2, hs2 * 2);
-            });
-
-            requestAnimationFrame(draw);
+            ripples.forEach(r => { r.age += .03; const hs = r.age * 50; ctx.strokeStyle = A((1 - r.age) * .8); ctx.lineWidth = 1.5; ctx.strokeRect(r.x - hs, r.y - hs, hs * 2, hs * 2); });
         }
-
         requestAnimationFrame(draw);
     })();
-
-    // ===== Count-up for expertise big numbers =====
-    (function() {
-        const ob = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (!e.isIntersecting || e.target.dataset.done) return;
-                e.target.dataset.done = '1';
-                const target = parseInt(e.target.dataset.count);
-                const t0 = performance.now();
-                (function tick(now) {
-                    const p = Math.min((now - t0) / 1200, 1);
-                    e.target.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target).toString().padStart(2, '0');
-                    if (p < 1) requestAnimationFrame(tick);
-                })(performance.now());
-            });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('[data-count]').forEach(el => ob.observe(el));
-    })();
-
-    // ===== Label line-draw observer =====
-    (function() {
-        const ob = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
-        }, { threshold: 0.2 });
-        document.querySelectorAll('.label-line').forEach(el => ob.observe(el));
-    })();
+})();
 </script>
 </body></html>
